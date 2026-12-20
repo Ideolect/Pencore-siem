@@ -10,30 +10,13 @@
 [![Language: KQL · SPL · EQL](https://img.shields.io/badge/language-KQL_·_SPL_·_EQL-0b7a65)](#-language-locked)
 [![Events: OCSF](https://img.shields.io/badge/events-OCSF-07090a)](https://schema.ocsf.io)
 
-**[Why](#-why-this-repository-exists)** · **[Where it sits](#-where-it-sits-in-the-nine-repositories)** · **[Strategy](#-the-content-strategy-what-makes-it-elite)** · **[Build and check](#-build-and-check)** · **[For agents](#-for-ai-agents-and-contributors)** · **[Status](#-status)**
+**[Where it sits](#-where-it-sits-in-the-nine-repositories)** · **[End state](#-end-state-from-the-master-roadmap)** · **[Master plan](#-every-task-the-master-roadmap-gives-this-repository)** · **[Why](#-why-this-repository-exists)** · **[Strategy](#-the-content-strategy-what-makes-it-elite)** · **[Build and check](#-build-and-check)** · **[For agents](#-for-ai-agents-and-contributors)** · **[Status](#-status)**
 
 </div>
 
 > [!TIP]
 > **SOLUTION:** a security team should not have to leave its SIEM to act on Securenetes. Install the content for your
 > platform; it reads the OCSF events the core emits and shows what was proven, healed, jailed or is still open.
-
-## 🎯 Why this repository exists
-
-Securenetes does what a SIEM cannot: it proves a hole on the mirror and heals it. A SIEM does what Securenetes should
-not rebuild: long retention, correlation with every other source, the SOC's own workflow. This repository joins them,
-so every proven finding, heal, live block and quarantine lands where analysts already work.
-
-```mermaid
-flowchart LR
-  C["Securenetes core<br/>events + hash-chained audit"] -->|"OCSF export (T46)"| E["SIEM ingest"]
-  E --> S["sentinel/<br/>analytics rules · workbooks"]
-  E --> P["splunk/<br/>searches · dashboards"]
-  E --> L["elastic/<br/>rules · dashboards"]
-  S --> A["SOC: a live block, a heal that failed,<br/>a lock that broke, an approval waiting"]
-  P --> A
-  L --> A
-```
 
 ## 🌐 Where it sits in the nine repositories
 
@@ -72,6 +55,56 @@ flowchart LR
 | [securenetes-guard](https://github.com/Ideolect/securenetes-guard) | browser data guard, local only | recognisers from the core (T72); policy over `/v1` (T05) |
 | [.github](https://github.com/Ideolect/.github) | org profile, security policy, templates | all repositories |
 | securenetes-enterprise · securenetes-ops · Ideolect-Starategy | internal: hosted server, deploy config, strategy | see the core's [`docs/REPOS.md`](https://github.com/Ideolect/Securenetes/blob/main/docs/REPOS.md) |
+
+## 🎯 End state (from the master roadmap)
+
+When the plan is done, **a SOC acts on Securenetes without leaving its SIEM**: the core exports every event and
+finding as OCSF with CEF for legacy syslog, through Splunk HEC, Elastic `_bulk`, the Sentinel Logs Ingestion API,
+syslog over TLS and signed webhooks (T46), and reads alerts back so purple-team validation can check whether a
+detection fired. This repository carries the content on top: Sentinel analytics rules in KQL (SIEM.2), Splunk
+searches in SPL (SIEM.3) and Elastic rules in EQL / ES|QL (SIEM.4), each with sample events and expected matches,
+written only after the OCSF mapping exists (SIEM.1). The Horizon 2 exit gate requires SIEM content to read OCSF.
+
+## 📍 Every task the master roadmap gives this repository
+
+From the master roadmap v1.0 (2026-12-20), with each step's real state on `main`. Related core tasks that this repository depends on are listed with it.
+
+<!-- master:begin (generated from the master roadmap v1.0, 2026-12-20; regenerate, do not hand-edit) -->
+**2 task groups · 8 steps:** ✅ 0 done · 🟡 0 partly built · ⬜ 8 to do · ⏸️ 0 later · ❓ 0 proposed
+
+Legend: ✅ done on `main` · 🟡 partly built on `main` · ⬜ not started · ⏸️ later, needs the founder's yes first · ❓ proposed, needs the founder's yes. Nothing below 🟡 is shipped.
+
+#### Horizon 2 — Product for paying companies
+
+> Every common infrastructure a startup to a large company runs is covered with proof; the hosted plane is production-grade; data security reaches the depth of the leading data-security platforms, with exposures proven on the mirror instead of only listed.
+
+<details><summary><b>2 task groups</b> · ✅ 0 · 🟡 0 · ⬜ 8 · ⏸️ 0 · ❓ 0</summary>
+
+| ID | Task | Status | Language (locked) | Steps |
+|---|---|---|---|---|
+| `T46` | SIEM/SOAR export: Splunk, Elastic, Sentinel, syslog/CEF, OCSF | To do | Go (OCSF export) | ⬜ `T46.1` Map every Securenetes event and finding to OCSF classes (Vulnerability Finding, Detection Finding, …<br>⬜ `T46.2` Sinks (all with batching, retries, backpressure, and an on-disk spool bounded by size): Splunk HEC (token, …<br>⬜ `T46.3` Ingest (blue-team use, T55/T57): the same connectors can read alerts back by query (Splunk search, Elastic …<br>⬜ `T46.4` A test-connection button and API. Per-sink health in metrics (T15). |
+| `SIEM` | securenetes-siem | To do | KQL (Sentinel), SPL (Splunk), EQL / ES\|QL (Elastic), with JSON/YAML test events | ⬜ `SIEM.1` OCSF mapping read from core T46<br>⬜ `SIEM.2` Sentinel analytics rules<br>⬜ `SIEM.3` Splunk searches<br>⬜ `SIEM.4` Elastic rules |
+
+</details>
+
+<!-- master:end -->
+
+## 🎯 Why this repository exists
+
+Securenetes does what a SIEM cannot: it proves a hole on the mirror and heals it. A SIEM does what Securenetes should
+not rebuild: long retention, correlation with every other source, the SOC's own workflow. This repository joins them,
+so every proven finding, heal, live block and quarantine lands where analysts already work.
+
+```mermaid
+flowchart LR
+  C["Securenetes core<br/>events + hash-chained audit"] -->|"OCSF export (T46)"| E["SIEM ingest"]
+  E --> S["sentinel/<br/>analytics rules · workbooks"]
+  E --> P["splunk/<br/>searches · dashboards"]
+  E --> L["elastic/<br/>rules · dashboards"]
+  S --> A["SOC: a live block, a heal that failed,<br/>a lock that broke, an approval waiting"]
+  P --> A
+  L --> A
+```
 
 ## 🏅 The content strategy (what makes it elite)
 
