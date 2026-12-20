@@ -134,6 +134,13 @@ Each SIEM's own query language, per core
 Sentinel, **SPL** for Splunk, **EQL / ES|QL** for Elastic, with **JSON / YAML** sample events for the tests. The OCSF
 export that feeds this content is Go, in the core (T46).
 
+From the founder's language table (the rows that touch this repository; Go is the binary):
+
+| Language | Where | Never |
+|---|---|---|
+| **YAML / KQL / SPL / EQL** | rules, packs, SIEM content | — |
+| **Go** | the binary, the `/v1` server, Enterprise, CI gates, the microVM tier | — |
+
 ## 🧪 Build and check
 
 ```sh
