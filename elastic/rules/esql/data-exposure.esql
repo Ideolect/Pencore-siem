@@ -1,0 +1,7 @@
+// Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+// data-exposure: Data store exposed
+FROM pencore-ocsf METADATA _id, _index, _version
+| WHERE class_uid == 2004 AND metadata.event_code == "data.exposure" AND finding_info.analytic.uid == "pencore-data" AND is_alert == true
+| SORT time DESC
+| LIMIT 100
+| KEEP metadata.uid, _id, _index, _version

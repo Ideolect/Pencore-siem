@@ -1,0 +1,20 @@
+# Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+[rule]
+author = ["Ideolect"]
+license = "Apache-2.0"
+rule_id = "0ec5f804-7f4c-4059-d7f8-a4f117ccb088"
+name = "Detection coverage gap (EQL)"
+description = """A continuous exercise missed a technique that was previously seen, or a configured monitor source stopped reporting."""
+type = "eql"
+language = "eql"
+index = ["pencore-ocsf"]
+query = '''
+  any where class_uid == 2004 and (metadata.event_code == "exercise.regressed" or metadata.event_code == "monitor.source_silent")
+'''
+timestamp_field = "time"
+severity = "high"
+risk_score = 73
+from = "now-15m"
+to = "now"
+interval = "5m"
+max_signals = 100

@@ -1,0 +1,3 @@
+// Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+// owner-takeover-reason: Owner takeover or handed-out secret
+any where class_uid == 2003 and (unmapped.pencore.reasons.code == "SNB-TAKEOVER" or unmapped.pencore.reasons.code == "SNB-HANDOVER")

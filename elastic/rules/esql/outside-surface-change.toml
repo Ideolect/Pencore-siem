@@ -1,0 +1,23 @@
+# Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+[rule]
+author = ["Ideolect"]
+license = "Apache-2.0"
+rule_id = "bc899ce8-d7eb-ea82-eef1-57ad5356d57e"
+name = "Outside surface changed (ES|QL)"
+description = """A certificate entered its expiry window, or a new outside subdomain was observed."""
+type = "esql"
+language = "esql"
+index = ["pencore-ocsf"]
+query = '''
+  FROM pencore-ocsf METADATA _id, _index, _version
+  | WHERE class_uid == 2004 AND (metadata.event_code == "surface.certificate_expiry" OR metadata.event_code == "surface.new_subdomain") AND is_alert == true
+  | SORT time DESC
+  | LIMIT 100
+  | KEEP metadata.uid, _id, _index, _version
+'''
+severity = "high"
+risk_score = 73
+from = "now-15m"
+to = "now"
+interval = "5m"
+max_signals = 100

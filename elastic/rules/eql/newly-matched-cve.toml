@@ -1,0 +1,20 @@
+# Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+[rule]
+author = ["Ideolect"]
+license = "Apache-2.0"
+rule_id = "cd08b461-9b4d-50de-4393-b0b492092257"
+name = "Newly matched CVE (EQL)"
+description = """The CVE index newly matched the inventory, or an outside collector found a CVE on an asset."""
+type = "eql"
+language = "eql"
+index = ["pencore-ocsf"]
+query = '''
+  any where class_uid == 2002 and (metadata.event_code == "cve.new_match" or metadata.event_code == "discovery.found")
+'''
+timestamp_field = "time"
+severity = "high"
+risk_score = 73
+from = "now-15m"
+to = "now"
+interval = "5m"
+max_signals = 100

@@ -1,0 +1,20 @@
+# Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+[rule]
+author = ["Ideolect"]
+license = "Apache-2.0"
+rule_id = "b59d6202-e592-7363-6a46-1dd2d3f8dafb"
+name = "Alert firing or finding SLA breached (EQL)"
+description = """A tenant alert is firing, or an open finding passed its due date; resolved alerts and ordinary state changes are not new alerts."""
+type = "eql"
+language = "eql"
+index = ["pencore-ocsf"]
+query = '''
+  any where class_uid == 2004 and (metadata.event_code == "alert.firing" or metadata.event_code == "finding.sla_breached") and is_alert == true
+'''
+timestamp_field = "time"
+severity = "high"
+risk_score = 73
+from = "now-15m"
+to = "now"
+interval = "5m"
+max_signals = 100
