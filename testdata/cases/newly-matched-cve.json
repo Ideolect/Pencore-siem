@@ -1,0 +1,276 @@
+{
+ "mark": "Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)",
+ "id": "newly-matched-cve",
+ "description": "The CVE index newly matched inventory, or an outside collector found a CVE on an asset.",
+ "events": [
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Vulnerability Finding",
+   "class_uid": 2002,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-cve-index",
+     "type_id": 1,
+     "uid": "cve-index"
+    },
+    "created_time": 1767225611000,
+    "desc": "newly matched inventory",
+    "title": "Apache Log4j2 Remote Code Execution Vulnerability",
+    "uid": "CVE-2021-44228"
+   },
+   "message": "cve new_match",
+   "metadata": {
+    "event_code": "cve.new_match",
+    "original_event_uid": "12",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_f3ab12055f97d7015a09d82403ec26ac",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "Host/web-01",
+     "role_id": 1,
+     "uid": "Host/web-01"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225611000,
+   "type_name": "Vulnerability Finding: Create",
+   "type_uid": 200201,
+   "unmapped": {
+    "pencore": {
+     "seq": 12,
+     "type": "cve.new_match"
+    }
+   },
+   "vulnerabilities": [
+    {
+     "cve": {
+      "uid": "CVE-2021-44228"
+     },
+     "desc": "newly matched inventory",
+     "title": "Apache Log4j2 Remote Code Execution Vulnerability"
+    }
+   ]
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Vulnerability Finding",
+   "class_uid": 2002,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-cve-index",
+     "type_id": 1,
+     "uid": "cve-index"
+    },
+    "created_time": 1767225612000,
+    "desc": "outside collector",
+    "title": "log4j present",
+    "uid": "log4j present"
+   },
+   "message": "discovery found",
+   "metadata": {
+    "event_code": "discovery.found",
+    "original_event_uid": "13",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_fdcfe8d8507af1fa6c89123deaffc259",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "Host/web-02",
+     "role_id": 1,
+     "uid": "Host/web-02"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225612000,
+   "type_name": "Vulnerability Finding: Create",
+   "type_uid": 200201,
+   "unmapped": {
+    "pencore": {
+     "seq": 13,
+     "type": "discovery.found"
+    }
+   },
+   "vulnerabilities": [
+    {
+     "cve": {
+      "uid": "CVE-2021-44228"
+     },
+     "desc": "outside collector",
+     "title": "log4j present"
+    }
+   ]
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN001",
+    "desc": "container 'web' is privileged",
+    "standards": [
+     "Pencore SN001"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN001",
+     "type_id": 1,
+     "uid": "SN001"
+    },
+    "created_time": 1798211446532,
+    "desc": "container 'web' is privileged",
+    "title": "Privileged container",
+    "uid": "SN001:Deployment/shop/web"
+   },
+   "message": "Privileged container",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_e931cebc52637ff5ae5a212776eede7b",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Set securityContext.privileged: false."
+   },
+   "resources": [
+    {
+     "name": "Deployment/shop/web",
+     "role_id": 1,
+     "type": "SN001",
+     "uid": "Deployment/shop/web"
+    }
+   ],
+   "severity": "Critical",
+   "severity_id": 5,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-BREAKOUT",
+       "title": "Out of the container, onto the machine",
+       "enter": "Any code run in this container opens the node's own devices and disks.",
+       "reach": "Root on the node, and every pod and secret on it."
+      },
+      {
+       "code": "SNB-TAKEOVER",
+       "title": "Becomes the owner",
+       "enter": "Reads the node's own credentials after the escape.",
+       "reach": "From one node towards the whole cluster."
+      }
+     ],
+     "rule_id": "SN001",
+     "source": "examples/vulnerable/app.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Vulnerability Finding",
+   "class_uid": 2002,
+   "finding_info": {
+    "analytic": {
+     "name": "SCN103",
+     "type_id": 1,
+     "uid": "SCN103"
+    },
+    "created_time": 1798211446532,
+    "desc": "reported by semgrep; a lead until the mirror proves it",
+    "title": "semgrep: python.django.security.injection.sql raw SQL",
+    "uid": "SCN103:app/views.py:12"
+   },
+   "message": "semgrep: python.django.security.injection.sql raw SQL",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_fb180423ee6c7226cc72d8e94e9021d7",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "app/views.py:12",
+     "role_id": 1,
+     "type": "SCN103",
+     "uid": "app/views.py:12"
+    }
+   ],
+   "severity": "High",
+   "severity_id": 4,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Vulnerability Finding: Create",
+   "type_uid": 200201,
+   "unmapped": {
+    "pencore": {
+     "epss": 0.42,
+     "epss_rank": 0,
+     "exploited": true,
+     "ransomware": false,
+     "rule_id": "SCN103",
+     "source": "semgrep"
+    }
+   },
+   "vulnerabilities": [
+    {
+     "cve": {
+      "title": "semgrep: python.django.security.injection.sql raw SQL",
+      "uid": "CVE-2024-1234"
+     },
+     "desc": "reported by semgrep; a lead until the mirror proves it",
+     "is_exploit_available": true,
+     "title": "semgrep: python.django.security.injection.sql raw SQL"
+    }
+   ]
+  }
+ ],
+ "expected": [
+  "sne_f3ab12055f97d7015a09d82403ec26ac",
+  "sne_fdcfe8d8507af1fa6c89123deaffc259"
+ ]
+}

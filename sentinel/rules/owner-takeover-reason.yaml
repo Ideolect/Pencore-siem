@@ -1,0 +1,28 @@
+# Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+id: owner-takeover-reason
+name: Owner takeover or handed-out secret
+description: A Compliance Finding whose Pencore reasons include SNB-TAKEOVER or SNB-HANDOVER.
+severity: High
+query: |
+  // Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+  // owner-takeover-reason: Owner takeover or handed-out secret
+  PencoreOCSF_CL
+  | where class_uid == 2003
+      and (unmapped["pencore"]["reasons"] has "SNB-TAKEOVER"
+           or unmapped["pencore"]["reasons"] has "SNB-HANDOVER")
+  | project TimeGenerated, metadata_uid = tostring(metadata["uid"]), finding_uid = tostring(finding_info["uid"]), rule = tostring(finding_info["analytic"]["name"]), title = tostring(finding_info["title"]), event_code = tostring(metadata["event_code"]), severity_id
+  | take 100
+queryFrequency: PT5M
+queryPeriod: PT5M
+triggerOperator: GreaterThan
+triggerThreshold: 0
+suppressionDuration: PT5M
+suppressionEnabled: false
+tactics: []
+techniques: []
+incidentConfiguration:
+  createIncident: true
+  groupingConfiguration:
+    enabled: false
+eventGroupingSettings:
+  aggregationKind: AlertPerResult

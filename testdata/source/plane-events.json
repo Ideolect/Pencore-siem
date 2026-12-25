@@ -1,0 +1,337 @@
+{
+ "mark": "Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)",
+ "events": [
+  {
+   "seq": 1,
+   "type": "alert.firing",
+   "created_at": 1767225600,
+   "data": {
+    "rule_id": "pencore-new-critical",
+    "rule_name": "New critical finding",
+    "key": "series-1",
+    "state": "firing",
+    "severity": "critical",
+    "route": "security-critical",
+    "at": "2026-01-01T00:00:00Z"
+   }
+  },
+  {
+   "seq": 2,
+   "type": "alert.resolved",
+   "created_at": 1767225601,
+   "data": {
+    "rule_id": "pencore-new-critical",
+    "rule_name": "New critical finding",
+    "key": "series-1",
+    "state": "resolved",
+    "severity": "critical",
+    "route": "security-critical",
+    "at": "2026-01-01T00:05:00Z"
+   }
+  },
+  {
+   "seq": 3,
+   "type": "finding.sla_breached",
+   "created_at": 1767225602,
+   "data": {
+    "fingerprint": "fp_0123456789abcdef",
+    "rule_id": "SN001",
+    "severity": "critical",
+    "due_at": "2026-01-01T00:00:00Z"
+   }
+  },
+  {
+   "seq": 4,
+   "type": "monitor.path_proven",
+   "created_at": 1767225603,
+   "data": {
+    "path_id": "way-1",
+    "state": "proven",
+    "source": "aws",
+    "age_seconds": 12,
+    "nodes": [
+     "Internet",
+     "aws:iam:role/admin"
+    ],
+    "seq": 4
+   }
+  },
+  {
+   "seq": 5,
+   "type": "monitor.source_silent",
+   "created_at": 1767225604,
+   "data": {
+    "path_id": "",
+    "state": "silent",
+    "source": "kubernetes",
+    "age_seconds": 3600,
+    "nodes": [],
+    "seq": 5
+   }
+  },
+  {
+   "seq": 6,
+   "type": "data.exposure",
+   "created_at": 1767225605,
+   "data": {
+    "store": "aws:s3:bucket/customer-exports",
+    "reason": "public"
+   }
+  },
+  {
+   "seq": 7,
+   "type": "data.movement",
+   "created_at": 1767225606,
+   "data": {
+    "store": "aws:s3:bucket/customer-exports",
+    "class": "aadhaar",
+    "count": 1
+   }
+  },
+  {
+   "seq": 8,
+   "type": "exercise.regressed",
+   "created_at": 1767225607,
+   "data": {
+    "exercise_id": "ex_0123456789abcdef",
+    "technique": "T1552",
+    "from": "seen",
+    "to": "missed",
+    "rule": "rule-a",
+    "regression_id": 1
+   }
+  },
+  {
+   "seq": 9,
+   "type": "surface.certificate_expiry",
+   "created_at": 1767225608,
+   "data": {
+    "domain": "example.com",
+    "name": "www.example.com",
+    "state": "expires soon",
+    "not_after": "2027-01-01"
+   }
+  },
+  {
+   "seq": 10,
+   "type": "surface.new_subdomain",
+   "created_at": 1767225609,
+   "data": {
+    "domain": "example.com",
+    "name": "new.example.com",
+    "state": "observed"
+   }
+  },
+  {
+   "seq": 11,
+   "type": "runtime.signal",
+   "created_at": 1767225610,
+   "data": {
+    "source": "falco",
+    "time": "2026-01-01T00:00:10Z",
+    "node": "worker-1",
+    "namespace": "shop",
+    "workload": "Deployment/shop/web",
+    "container": "app",
+    "container_id": "abcdef0123456789",
+    "image": "shop/web:1",
+    "technique": "T1552.007",
+    "rule": "Read sensitive file untrusted",
+    "category": "file",
+    "name": "/etc/shadow",
+    "operation": "read",
+    "action": "observed",
+    "message": "falco file read: /etc/shadow in Deployment/shop/web (T1552.007)"
+   }
+  },
+  {
+   "seq": 12,
+   "type": "cve.new_match",
+   "created_at": 1767225611,
+   "data": {
+    "cve": "CVE-2021-44228",
+    "title": "Apache Log4j2 Remote Code Execution Vulnerability",
+    "note": "newly matched inventory",
+    "target": "Host/web-01"
+   }
+  },
+  {
+   "seq": 13,
+   "type": "discovery.found",
+   "created_at": 1767225612,
+   "data": {
+    "cves": [
+     "CVE-2021-44228",
+     "CVE-2021-45046"
+    ],
+    "title": "log4j present",
+    "note": "outside collector",
+    "target": "Host/web-02"
+   }
+  },
+  {
+   "seq": 1,
+   "type": "runtime.signal",
+   "created_at": 1767225600,
+   "data": {
+    "source": "falco",
+    "time": "2026-12-24T12:00:00Z",
+    "node": "worker-1",
+    "namespace": "shop",
+    "workload": "Deployment/shop/web",
+    "container": "app",
+    "container_id": "abcdef0123456789",
+    "image": "shop/web:1",
+    "technique": "T1552.007",
+    "rule": "Read sensitive file untrusted",
+    "category": "file",
+    "name": "/etc/shadow",
+    "operation": "read",
+    "action": "observed",
+    "message": "falco file read: /etc/shadow in Deployment/shop/web (T1552.007)"
+   }
+  },
+  {
+   "seq": 2,
+   "type": "runtime.signal",
+   "created_at": 1767225601,
+   "data": {
+    "source": "tetragon",
+    "time": "2026-12-24T12:00:01Z",
+    "node": "worker-1",
+    "namespace": "shop",
+    "workload": {
+     "kind": "Pod",
+     "namespace": "shop",
+     "name": "web-1"
+    },
+    "container": "app",
+    "technique": "T1071",
+    "rule": "outbound-connection",
+    "category": "connection",
+    "name": "203.0.113.9:443",
+    "operation": "connect",
+    "action": "observed",
+    "message": "tetragon connection: 203.0.113.9:443 in Pod/shop/web-1 (T1071)"
+   }
+  },
+  {
+   "seq": 3,
+   "type": "runtime.signal",
+   "created_at": 1767225602,
+   "data": {
+    "source": "kubearmor",
+    "time": "2026-12-24T12:00:02Z",
+    "node": "worker-1",
+    "namespace": "shop",
+    "workload": "Pod/shop/web-1",
+    "container": "app",
+    "technique": "T1059",
+    "rule": "audit-shell",
+    "category": "process",
+    "name": "/bin/sh",
+    "operation": "exec",
+    "action": "observed",
+    "message": "kubearmor process: /bin/sh in Pod/shop/web-1 (T1059)"
+   }
+  },
+  {
+   "seq": 1,
+   "type": "monitor.path_appeared",
+   "created_at": 1767225600,
+   "data": {
+    "path_id": "way-1",
+    "state": "open",
+    "source": "aws",
+    "age_seconds": 10,
+    "nodes": [
+     "Internet",
+     "aws:iam:role/admin"
+    ],
+    "seq": 1
+   }
+  },
+  {
+   "seq": 2,
+   "type": "monitor.path_proven",
+   "created_at": 1767225601,
+   "data": {
+    "path_id": "way-1",
+    "state": "proven",
+    "source": "aws",
+    "age_seconds": 12,
+    "nodes": [
+     "Internet",
+     "aws:iam:role/admin"
+    ],
+    "seq": 2
+   }
+  },
+  {
+   "seq": 3,
+   "type": "monitor.source_silent",
+   "created_at": 1767225602,
+   "data": {
+    "path_id": "",
+    "state": "silent",
+    "source": "kubernetes",
+    "age_seconds": 3600,
+    "nodes": [],
+    "seq": 3
+   }
+  },
+  {
+   "seq": 14,
+   "type": "monitor.path_gone",
+   "created_at": 1767225613,
+   "data": {
+    "path_id": "way-1",
+    "state": "gone",
+    "source": "aws",
+    "age_seconds": 30,
+    "nodes": [],
+    "seq": 14
+   }
+  },
+  {
+   "seq": 15,
+   "type": "data.store_seen",
+   "created_at": 1767225614,
+   "data": {
+    "store": "aws:s3:bucket/customer-exports",
+    "source": "data"
+   }
+  },
+  {
+   "seq": 16,
+   "type": "data.detected",
+   "created_at": 1767225615,
+   "data": {
+    "store": "aws:s3:bucket/customer-exports",
+    "class": "aadhaar",
+    "count": 3
+   }
+  },
+  {
+   "seq": 17,
+   "type": "finding.state_changed",
+   "created_at": 1767225616,
+   "data": {
+    "fingerprint": "fp_0123456789abcdef",
+    "rule_id": "SN001",
+    "from": "open",
+    "to": "triaged",
+    "actor": "key:ops"
+   }
+  },
+  {
+   "seq": 18,
+   "type": "run.failed",
+   "created_at": 1767225617,
+   "data": {
+    "run_id": "run_abc",
+    "reason": "scan failed"
+   }
+  }
+ ]
+}

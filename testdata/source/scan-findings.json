@@ -1,0 +1,303 @@
+{
+ "mark": "Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)",
+ "findings": [
+  {
+   "detail": "container 'web' is privileged",
+   "fixable": false,
+   "reasons": [
+    {
+     "code": "SNB-BREAKOUT",
+     "enter": "Any code run in this container opens the node's own devices and disks.",
+     "reach": "Root on the node, and every pod and secret on it.",
+     "title": "Out of the container, onto the machine"
+    },
+    {
+     "code": "SNB-TAKEOVER",
+     "enter": "Reads the node's own credentials after the escape.",
+     "reach": "From one node towards the whole cluster.",
+     "title": "Becomes the owner"
+    }
+   ],
+   "resource": "Deployment/shop/web",
+   "rule_id": "SN001",
+   "severity": "critical",
+   "solution": "Set securityContext.privileged: false.",
+   "source": "examples/vulnerable/app.yaml",
+   "title": "Privileged container"
+  },
+  {
+   "detail": "binds cluster-admin to ServiceAccount/web-sa",
+   "fixable": false,
+   "reasons": [
+    {
+     "code": "SNB-TAKEOVER",
+     "enter": "Takes the one user, group or service account that is bound here.",
+     "reach": "The whole cluster: every namespace, secret and node.",
+     "title": "Becomes the owner"
+    }
+   ],
+   "resource": "ClusterRoleBinding/_cluster/web-admin",
+   "rule_id": "SN013",
+   "severity": "critical",
+   "solution": "Bind a narrow Role instead of cluster-admin.",
+   "source": "examples/vulnerable/app.yaml",
+   "title": "cluster-admin binding"
+  },
+  {
+   "detail": "Redis container 'redis': Redis has no requirepass/ACL: any pod (or anyone if exposed) can read and write all keys",
+   "fixable": false,
+   "reasons": [
+    {
+     "code": "SNB-UNAUTHORIZE",
+     "enter": "Connects to the database; it asks for no password.",
+     "reach": "The database, as its owner.",
+     "title": "No valid login needed"
+    },
+    {
+     "code": "SNB-DATASPILL",
+     "enter": "Reads and copies every record.",
+     "reach": "All customer and company data in it.",
+     "title": "Data readable by outsiders"
+    }
+   ],
+   "resource": "Deployment/shop/cache",
+   "rule_id": "SN040",
+   "severity": "critical",
+   "solution": "Set a strong password from a Secret (POSTGRES_PASSWORD, MYSQL_ROOT_PASSWORD, MONGO_INITDB_ROOT_PASSWORD, REDIS_PASSWORD / requirepass, xpack security on) and rotate any client that used no password.",
+   "source": "examples/vulnerable/db.yaml",
+   "title": "Database without authentication"
+  },
+  {
+   "detail": "volume 'host-root' mounts host path /",
+   "fixable": false,
+   "reasons": [
+    {
+     "code": "SNB-BREAKOUT",
+     "enter": "Reads and writes the node's folder through the mounted path.",
+     "reach": "Files of the node and of other pods, up to running code on the node.",
+     "title": "Out of the container, onto the machine"
+    }
+   ],
+   "resource": "Deployment/shop/web",
+   "rule_id": "SN004",
+   "severity": "high",
+   "solution": "Replace hostPath with a PersistentVolumeClaim, emptyDir or ConfigMap.",
+   "source": "examples/vulnerable/app.yaml",
+   "title": "hostPath volume"
+  },
+  {
+   "detail": "kube-apiserver is Kubernetes 1.31, past end of life: no more security fixes",
+   "fixable": false,
+   "reasons": [
+    {
+     "code": "SNB-KNOWNBUG",
+     "enter": "Uses a vulnerability that this version will never get a fix for.",
+     "reach": "Up to the control plane or the nodes.",
+     "title": "Known bug, public exploit path"
+    }
+   ],
+   "resource": "Pod/kube-system/kube-apiserver",
+   "rule_id": "SN034",
+   "severity": "high",
+   "solution": "Upgrade one minor version at a time to a supported release (the newest three minors).",
+   "source": "examples/vulnerable/cluster.yaml",
+   "title": "Kubernetes past end of life"
+  },
+  {
+   "detail": "container 'job' allows privilege escalation",
+   "fixable": false,
+   "reasons": [
+    {
+     "code": "SNB-ACCESSOVER",
+     "enter": "Runs a setuid program inside the container.",
+     "reach": "Goes from a normal user to root in the container.",
+     "title": "More rights than the job needs"
+    }
+   ],
+   "resource": "CronJob/ops/nightly",
+   "rule_id": "SN002",
+   "severity": "medium",
+   "solution": "Set securityContext.allowPrivilegeEscalation: false.",
+   "source": "examples/vulnerable/cluster.yaml",
+   "title": "Privilege escalation allowed"
+  },
+  {
+   "detail": "container 'web' image 'nginx:latest' is not pinned",
+   "fixable": false,
+   "reasons": [
+    {
+     "code": "SNB-SWAPOVER",
+     "enter": "Pushes a changed image under the same tag.",
+     "reach": "The next restart runs the attacker's image with this app's rights.",
+     "title": "Trusted code swapped"
+    }
+   ],
+   "resource": "Deployment/shop/web",
+   "rule_id": "SN006",
+   "severity": "low",
+   "solution": "Pin the image to a version tag or, better, an @sha256 digest.",
+   "source": "examples/vulnerable/app.yaml",
+   "title": "Unpinned image tag"
+  },
+  {
+   "rule_id": "SCN103",
+   "title": "semgrep: python.django.security.injection.sql raw SQL",
+   "severity": "high",
+   "resource": "app/views.py:12",
+   "detail": "reported by semgrep; a lead until the mirror proves it",
+   "fixable": false,
+   "solution": "Use parameterised queries.",
+   "source": "semgrep",
+   "cwe": "CWE-89",
+   "aliases": "CVE-2024-1234",
+   "cve": "CVE-2024-1234",
+   "exploited": true,
+   "epss": 0.42
+  },
+  {
+   "cve": "CVE-2018-7600",
+   "detail": "4 exploited in the wild (CISA KEV); 33 known vulnerabilities (CVE-2018-7600, CVE-2018-7602, CVE-2019-6340, ...): Drupal Core Remote Code Execution Vulnerability",
+   "epss": 0.99991,
+   "epss_percentile": 0.99984,
+   "exploited": true,
+   "fixable": false,
+   "ransomware": true,
+   "reasons": [
+    {
+     "code": "SNB-KNOWNBUG",
+     "enter": "Uses a published vulnerability in this package version.",
+     "reach": "What the vulnerability gives, up to running code in your app.",
+     "title": "Known bug, public exploit path"
+    }
+   ],
+   "resource": "Packagist:drupal/drupal@7.31",
+   "rule_id": "DEP001",
+   "severity": "critical",
+   "solution": "composer require drupal/drupal:^7.102 (or composer update drupal/drupal), then commit composer.lock",
+   "source": "/tmp/opencode/kev-drupal/composer.lock",
+   "title": "Vulnerable dependency"
+  },
+  {
+   "cve": "CVE-2020-7471",
+   "detail": "36 known vulnerabilities (CVE-2020-7471, CVE-2019-19844, CVE-2019-14234, ...): SQL injection in Django",
+   "epss": 0.65575,
+   "epss_percentile": 0.993,
+   "fixable": false,
+   "reasons": [
+    {
+     "code": "SNB-KNOWNBUG",
+     "enter": "Uses a published vulnerability in this package version.",
+     "reach": "What the vulnerability gives, up to running code in your app.",
+     "title": "Known bug, public exploit path"
+    }
+   ],
+   "resource": "PyPI:django@1.11.0",
+   "rule_id": "DEP001",
+   "severity": "critical",
+   "solution": "pin django==5.2.19 (MAJOR upgrade: run your tests in the mirror first)",
+   "source": "/tmp/opencode/kev-fixture6/requirements.txt",
+   "title": "Vulnerable dependency"
+  },
+  {
+   "cve": "CVE-2022-34265",
+   "detail": "44 known vulnerabilities (CVE-2022-34265, CVE-2023-24580, CVE-2022-23833, ...): Django `Trunc()` and `Extract()` database functions vulnerable to SQL Injection",
+   "epss": 0.73607,
+   "epss_percentile": 0.99491,
+   "fixable": false,
+   "reasons": [
+    {
+     "code": "SNB-KNOWNBUG",
+     "enter": "Uses a published vulnerability in this package version.",
+     "reach": "What the vulnerability gives, up to running code in your app.",
+     "title": "Known bug, public exploit path"
+    }
+   ],
+   "resource": "PyPI:django@3.2.0",
+   "rule_id": "DEP001",
+   "severity": "critical",
+   "solution": "pin django==5.2.19 (MAJOR upgrade: run your tests in the mirror first)",
+   "source": "examples/deps/api/requirements.txt",
+   "title": "Vulnerable dependency"
+  },
+  {
+   "cve": "CVE-2021-23337",
+   "detail": "4 known vulnerabilities (CVE-2021-23337, CVE-2020-28500, CVE-2026-4800, ...): Command Injection in lodash",
+   "epss": 0.20608,
+   "epss_percentile": 0.97657,
+   "fixable": false,
+   "reasons": [
+    {
+     "code": "SNB-KNOWNBUG",
+     "enter": "Uses a published vulnerability in this package version.",
+     "reach": "What the vulnerability gives, up to running code in your app.",
+     "title": "Known bug, public exploit path"
+    }
+   ],
+   "resource": "npm:lodash@4.17.20",
+   "rule_id": "DEP001",
+   "severity": "high",
+   "solution": "npm install lodash@4.18.0 (or bump the parent that pulls it in), then commit package-lock.json",
+   "source": "examples/deps/web/package-lock.json",
+   "title": "Vulnerable dependency"
+  },
+  {
+   "cve": "CVE-2026-24765",
+   "detail": "1 known vulnerability (CVE-2026-24765): PHPUnit Vulnerable to Unsafe Deserialization in PHPT Code Coverage Handling",
+   "epss": 0.00381,
+   "epss_percentile": 0.33987,
+   "fixable": false,
+   "reasons": [
+    {
+     "code": "SNB-KNOWNBUG",
+     "enter": "Uses a published vulnerability in this package version.",
+     "reach": "What the vulnerability gives, up to running code in your app.",
+     "title": "Known bug, public exploit path"
+    }
+   ],
+   "resource": "Packagist:phpunit/phpunit@10.5.0",
+   "rule_id": "DEP001",
+   "severity": "high",
+   "solution": "composer require phpunit/phpunit:^10.5.62 (or composer update phpunit/phpunit), then commit composer.lock",
+   "source": "examples/deps/php/composer.lock",
+   "title": "Vulnerable dependency"
+  },
+  {
+   "detail": "container 'web' env 'DB_PASSWORD' holds a literal secret",
+   "fixable": false,
+   "reasons": [
+    {
+     "code": "SNB-HANDOVER",
+     "enter": "Reads the password from the manifest, the pod spec or the process environment.",
+     "reach": "Every system that accepts that password.",
+     "title": "A secret handed out"
+    }
+   ],
+   "resource": "Deployment/shop/web",
+   "rule_id": "SN010",
+   "severity": "high",
+   "solution": "Move the value into a Secret object and read it with env.valueFrom.secretKeyRef.",
+   "source": "examples/vulnerable/app.yaml",
+   "title": "Secret in plain env"
+  },
+  {
+   "detail": "service account token is auto-mounted",
+   "fixable": false,
+   "reasons": [
+    {
+     "code": "SNB-HANDOVER",
+     "enter": "Reads the service account token that is mounted in the pod.",
+     "reach": "The Kubernetes API, as this workload.",
+     "title": "A secret handed out"
+    }
+   ],
+   "resource": "CronJob/ops/nightly",
+   "rule_id": "SN011",
+   "severity": "medium",
+   "solution": "Set automountServiceAccountToken: false unless the app calls the Kubernetes API.",
+   "source": "examples/vulnerable/cluster.yaml",
+   "title": "Token auto-mount"
+  }
+ ],
+ "attack_paths": [],
+ "objects": 13
+}

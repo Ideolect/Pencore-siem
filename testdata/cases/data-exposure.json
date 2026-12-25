@@ -1,0 +1,272 @@
+{
+ "mark": "Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)",
+ "id": "data-exposure",
+ "description": "A data store is exposed; movement or a newly seen store is context, not this alert.",
+ "events": [
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-data",
+     "type_id": 1,
+     "uid": "pencore-data"
+    },
+    "created_time": 1767225605000,
+    "desc": "public",
+    "title": "public",
+    "uid": "aws:s3:bucket/customer-exports"
+   },
+   "is_alert": true,
+   "message": "data exposure",
+   "metadata": {
+    "event_code": "data.exposure",
+    "original_event_uid": "6",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_31e0e16b5d7bdca1fc280f2c5c69ab65",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "aws:s3:bucket/customer-exports",
+     "type": "data_store",
+     "uid": "aws:s3:bucket/customer-exports"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225605000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "reason": "public",
+     "seq": 6,
+     "type": "data.exposure"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-data",
+     "type_id": 1,
+     "uid": "pencore-data"
+    },
+    "created_time": 1767225606000,
+    "desc": "",
+    "title": "aadhaar",
+    "uid": "aws:s3:bucket/customer-exports"
+   },
+   "is_alert": false,
+   "message": "data movement",
+   "metadata": {
+    "event_code": "data.movement",
+    "original_event_uid": "7",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_3a6a642d002e6b354cf3d8c23d1faeab",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "aws:s3:bucket/customer-exports",
+     "type": "data_store",
+     "uid": "aws:s3:bucket/customer-exports"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225606000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 7,
+     "type": "data.movement"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-data",
+     "type_id": 1,
+     "uid": "pencore-data"
+    },
+    "created_time": 1767225614000,
+    "desc": "",
+    "title": "data.store_seen",
+    "uid": "aws:s3:bucket/customer-exports"
+   },
+   "is_alert": false,
+   "message": "data store_seen",
+   "metadata": {
+    "event_code": "data.store_seen",
+    "original_event_uid": "15",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_e408b213e3e0a40e16b1ae3153d6aaa2",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "aws:s3:bucket/customer-exports",
+     "type": "data_store",
+     "uid": "aws:s3:bucket/customer-exports"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225614000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 15,
+     "type": "data.store_seen"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-data",
+     "type_id": 1,
+     "uid": "pencore-data"
+    },
+    "created_time": 1767225615000,
+    "desc": "",
+    "title": "aadhaar",
+    "uid": "aws:s3:bucket/customer-exports"
+   },
+   "is_alert": false,
+   "message": "data detected",
+   "metadata": {
+    "event_code": "data.detected",
+    "original_event_uid": "16",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_31a65fe5e4b08f51b5a2648c3e311d63",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "aws:s3:bucket/customer-exports",
+     "type": "data_store",
+     "uid": "aws:s3:bucket/customer-exports"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225615000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 16,
+     "type": "data.detected"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-surface",
+     "type_id": 1,
+     "uid": "surface-recheck"
+    },
+    "created_time": 1767225608000,
+    "desc": "example.com expires soon 2027-01-01",
+    "title": "certificate needs review",
+    "uid": "surface.certificate_expiry:example.com:www.example.com"
+   },
+   "is_alert": true,
+   "message": "surface certificate_expiry",
+   "metadata": {
+    "event_code": "surface.certificate_expiry",
+    "original_event_uid": "9",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_aa6f9c2542011e9bda03ee2d643899d2",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "www.example.com",
+     "type": "domain",
+     "uid": "www.example.com"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225608000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "name": "www.example.com",
+     "seq": 9,
+     "type": "surface.certificate_expiry"
+    }
+   }
+  }
+ ],
+ "expected": [
+  "sne_31e0e16b5d7bdca1fc280f2c5c69ab65"
+ ]
+}

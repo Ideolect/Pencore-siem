@@ -1,0 +1,27 @@
+# Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+id: confirmed-way-in
+name: Confirmed way in
+description: A monitor path reached the confirmed (proven) state, which is activity 2 on a monitor.path_proven record.
+severity: High
+query: |
+  // Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+  // confirmed-way-in: Confirmed way in
+  PencoreOCSF_CL
+  | where class_uid == 2004 and metadata["event_code"] == "monitor.path_proven"
+      and finding_info["analytic"]["uid"] == "monitor-path" and activity_id == 2
+  | project TimeGenerated, metadata_uid = tostring(metadata["uid"]), finding_uid = tostring(finding_info["uid"]), rule = tostring(finding_info["analytic"]["name"]), title = tostring(finding_info["title"]), event_code = tostring(metadata["event_code"]), severity_id
+  | take 100
+queryFrequency: PT5M
+queryPeriod: PT5M
+triggerOperator: GreaterThan
+triggerThreshold: 0
+suppressionDuration: PT5M
+suppressionEnabled: false
+tactics: []
+techniques: []
+incidentConfiguration:
+  createIncident: true
+  groupingConfiguration:
+    enabled: false
+eventGroupingSettings:
+  aggregationKind: AlertPerResult

@@ -1,0 +1,2431 @@
+{
+ "mark": "Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)",
+ "events": [
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "kubearmor",
+     "type_id": 1,
+     "uid": "kubearmor"
+    },
+    "attacks": [
+     {
+      "technique": {
+       "uid": "T1059"
+      }
+     }
+    ],
+    "created_time": 1767225602000,
+    "desc": "kubearmor process: /bin/sh in Pod/shop/web-1 (T1059)",
+    "title": "audit-shell",
+    "uid": "snr_8d9fe1225fa3e44c9ab2a087f0ac1e04"
+   },
+   "is_alert": false,
+   "message": "runtime signal",
+   "metadata": {
+    "event_code": "runtime.signal",
+    "original_event_uid": "3",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_112dbf143dadd4cd06de0f7e3f66111b",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "hostname": "worker-1",
+     "name": "Pod/shop/web-1",
+     "namespace": "shop",
+     "role_id": 1,
+     "type": "runtime",
+     "uid": "Pod/shop/web-1"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225602000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "action": "observed",
+     "category": "process",
+     "container": "app",
+     "name": "/bin/sh",
+     "namespace": "shop",
+     "node": "worker-1",
+     "operation": "exec",
+     "rule": "audit-shell",
+     "seq": 3,
+     "source": "kubearmor",
+     "technique": "T1059",
+     "type": "runtime.signal",
+     "workload": "Pod/shop/web-1"
+    }
+   }
+  },
+  {
+   "activity_id": 3,
+   "activity_name": "Close",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-lifecycle",
+     "type_id": 1,
+     "uid": "pencore-lifecycle"
+    },
+    "created_time": 1767225601000,
+    "desc": "",
+    "title": "pencore-new-critical",
+    "uid": "pencore-new-critical"
+   },
+   "is_alert": false,
+   "message": "alert resolved",
+   "metadata": {
+    "event_code": "alert.resolved",
+    "original_event_uid": "2",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_13cbc14af0ef90d983d2e6c8850ceaac",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "pencore-new-critical",
+     "type": "rule",
+     "uid": "pencore-new-critical"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225601000,
+   "type_name": "Detection Finding: Close",
+   "type_uid": 200403,
+   "unmapped": {
+    "pencore": {
+     "seq": 2,
+     "type": "alert.resolved"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-monitor",
+     "type_id": 1,
+     "uid": "monitor-source"
+    },
+    "created_time": 1767225604000,
+    "desc": "silent",
+    "title": "monitor.source_silent",
+    "uid": "kubernetes"
+   },
+   "message": "monitor source_silent",
+   "metadata": {
+    "event_code": "monitor.source_silent",
+    "original_event_uid": "5",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_158a0da47c7a82492eb4506760e0d3e1",
+    "version": "1.10.0"
+   },
+   "severity": "Medium",
+   "severity_id": 3,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225604000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 5,
+     "type": "monitor.source_silent"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "falco",
+     "type_id": 1,
+     "uid": "falco"
+    },
+    "attacks": [
+     {
+      "sub_technique": {
+       "uid": "T1552.007"
+      },
+      "technique": {
+       "uid": "T1552"
+      }
+     }
+    ],
+    "created_time": 1767225610000,
+    "desc": "falco file read: /etc/shadow in Deployment/shop/web (T1552.007)",
+    "title": "Read sensitive file untrusted",
+    "uid": "snr_13973c6772d2327127b03b25c4c33beb"
+   },
+   "is_alert": false,
+   "message": "runtime signal",
+   "metadata": {
+    "event_code": "runtime.signal",
+    "original_event_uid": "11",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_173e862c3be774e9f2a68c93324ce2f2",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "hostname": "worker-1",
+     "name": "Deployment/shop/web",
+     "namespace": "shop",
+     "role_id": 1,
+     "type": "runtime",
+     "uid": "Deployment/shop/web"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225610000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "action": "observed",
+     "category": "file",
+     "container": "app",
+     "container_id": "abcdef0123456789",
+     "image": "shop/web:1",
+     "name": "/etc/shadow",
+     "namespace": "shop",
+     "node": "worker-1",
+     "operation": "read",
+     "rule": "Read sensitive file untrusted",
+     "seq": 11,
+     "source": "falco",
+     "technique": "T1552.007",
+     "type": "runtime.signal",
+     "workload": "Deployment/shop/web"
+    }
+   }
+  },
+  {
+   "activity_id": 2,
+   "activity_name": "Update",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-lifecycle",
+     "type_id": 1,
+     "uid": "pencore-lifecycle"
+    },
+    "created_time": 1767225616000,
+    "desc": "",
+    "title": "SN001",
+    "uid": "fp_0123456789abcdef"
+   },
+   "is_alert": false,
+   "message": "finding state_changed",
+   "metadata": {
+    "event_code": "finding.state_changed",
+    "original_event_uid": "17",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_1c7e04a01c38e302b1b0ddc70273aaf3",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "SN001",
+     "type": "rule",
+     "uid": "SN001"
+    },
+    {
+     "name": "fp_0123456789abcdef",
+     "type": "finding",
+     "uid": "fp_0123456789abcdef"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225616000,
+   "type_name": "Detection Finding: Update",
+   "type_uid": 200402,
+   "unmapped": {
+    "pencore": {
+     "seq": 17,
+     "type": "finding.state_changed"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-lifecycle",
+     "type_id": 1,
+     "uid": "pencore-lifecycle"
+    },
+    "created_time": 1767225600000,
+    "desc": "",
+    "title": "pencore-new-critical",
+    "uid": "pencore-new-critical"
+   },
+   "is_alert": true,
+   "message": "alert firing",
+   "metadata": {
+    "event_code": "alert.firing",
+    "original_event_uid": "1",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_30cd3d4c703478591490cf8c13c4fea9",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "pencore-new-critical",
+     "type": "rule",
+     "uid": "pencore-new-critical"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225600000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 1,
+     "type": "alert.firing"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-data",
+     "type_id": 1,
+     "uid": "pencore-data"
+    },
+    "created_time": 1767225615000,
+    "desc": "",
+    "title": "aadhaar",
+    "uid": "aws:s3:bucket/customer-exports"
+   },
+   "is_alert": false,
+   "message": "data detected",
+   "metadata": {
+    "event_code": "data.detected",
+    "original_event_uid": "16",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_31a65fe5e4b08f51b5a2648c3e311d63",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "aws:s3:bucket/customer-exports",
+     "type": "data_store",
+     "uid": "aws:s3:bucket/customer-exports"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225615000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 16,
+     "type": "data.detected"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-data",
+     "type_id": 1,
+     "uid": "pencore-data"
+    },
+    "created_time": 1767225605000,
+    "desc": "public",
+    "title": "public",
+    "uid": "aws:s3:bucket/customer-exports"
+   },
+   "is_alert": true,
+   "message": "data exposure",
+   "metadata": {
+    "event_code": "data.exposure",
+    "original_event_uid": "6",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_31e0e16b5d7bdca1fc280f2c5c69ab65",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "aws:s3:bucket/customer-exports",
+     "type": "data_store",
+     "uid": "aws:s3:bucket/customer-exports"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225605000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "reason": "public",
+     "seq": 6,
+     "type": "data.exposure"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "tetragon",
+     "type_id": 1,
+     "uid": "tetragon"
+    },
+    "attacks": [
+     {
+      "technique": {
+       "uid": "T1071"
+      }
+     }
+    ],
+    "created_time": 1767225601000,
+    "desc": "tetragon connection: 203.0.113.9:443 in Pod/shop/web-1 (T1071)",
+    "title": "outbound-connection",
+    "uid": "snr_32caf3baf4b6c796f548a163b93f813a"
+   },
+   "is_alert": false,
+   "message": "runtime signal",
+   "metadata": {
+    "event_code": "runtime.signal",
+    "original_event_uid": "2",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_33a5c35420f893ae1687567219ceab06",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "hostname": "worker-1",
+     "name": "app",
+     "namespace": "shop",
+     "role_id": 1,
+     "type": "runtime",
+     "uid": "app"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225601000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "action": "observed",
+     "category": "connection",
+     "container": "app",
+     "name": "203.0.113.9:443",
+     "namespace": "shop",
+     "node": "worker-1",
+     "operation": "connect",
+     "rule": "outbound-connection",
+     "seq": 2,
+     "source": "tetragon",
+     "technique": "T1071",
+     "type": "runtime.signal"
+    }
+   }
+  },
+  {
+   "activity_id": 2,
+   "activity_name": "Update",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-monitor",
+     "type_id": 1,
+     "uid": "monitor-path"
+    },
+    "created_time": 1767225601000,
+    "desc": "proven",
+    "title": "monitor.path_proven",
+    "uid": "way-1"
+   },
+   "message": "monitor path_proven",
+   "metadata": {
+    "event_code": "monitor.path_proven",
+    "original_event_uid": "2",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_399ca8be29fbe61db83271e44a276dfc",
+    "version": "1.10.0"
+   },
+   "severity": "High",
+   "severity_id": 4,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225601000,
+   "type_name": "Detection Finding: Update",
+   "type_uid": 200402,
+   "unmapped": {
+    "pencore": {
+     "seq": 2,
+     "type": "monitor.path_proven"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-data",
+     "type_id": 1,
+     "uid": "pencore-data"
+    },
+    "created_time": 1767225606000,
+    "desc": "",
+    "title": "aadhaar",
+    "uid": "aws:s3:bucket/customer-exports"
+   },
+   "is_alert": false,
+   "message": "data movement",
+   "metadata": {
+    "event_code": "data.movement",
+    "original_event_uid": "7",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_3a6a642d002e6b354cf3d8c23d1faeab",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "aws:s3:bucket/customer-exports",
+     "type": "data_store",
+     "uid": "aws:s3:bucket/customer-exports"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225606000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 7,
+     "type": "data.movement"
+    }
+   }
+  },
+  {
+   "activity_id": 2,
+   "activity_name": "Update",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-lifecycle",
+     "type_id": 1,
+     "uid": "pencore-lifecycle"
+    },
+    "created_time": 1767225602000,
+    "desc": "",
+    "title": "SN001",
+    "uid": "fp_0123456789abcdef"
+   },
+   "is_alert": true,
+   "message": "finding sla_breached",
+   "metadata": {
+    "event_code": "finding.sla_breached",
+    "original_event_uid": "3",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_5aaee738ed87f176d3904a064dcad918",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "SN001",
+     "type": "rule",
+     "uid": "SN001"
+    },
+    {
+     "name": "fp_0123456789abcdef",
+     "type": "finding",
+     "uid": "fp_0123456789abcdef"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225602000,
+   "type_name": "Detection Finding: Update",
+   "type_uid": 200402,
+   "unmapped": {
+    "pencore": {
+     "seq": 3,
+     "type": "finding.sla_breached"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-surface",
+     "type_id": 1,
+     "uid": "surface-recheck"
+    },
+    "created_time": 1767225609000,
+    "desc": "example.com observed",
+    "title": "outside name observed",
+    "uid": "surface.new_subdomain:example.com:new.example.com"
+   },
+   "is_alert": true,
+   "message": "surface new_subdomain",
+   "metadata": {
+    "event_code": "surface.new_subdomain",
+    "original_event_uid": "10",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_5fb3ddcf5e8ee4ad2e7e9d9982d19747",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "new.example.com",
+     "type": "domain",
+     "uid": "new.example.com"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225609000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "name": "new.example.com",
+     "seq": 10,
+     "type": "surface.new_subdomain"
+    }
+   }
+  },
+  {
+   "activity_id": 6,
+   "activity_name": "Error",
+   "category_name": "Application Activity",
+   "category_uid": 6,
+   "class_name": "Scan Activity",
+   "class_uid": 6007,
+   "message": "run failed",
+   "metadata": {
+    "event_code": "run.failed",
+    "original_event_uid": "18",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_6e1cba6e1c950429893c156334e7078d",
+    "version": "1.10.0"
+   },
+   "scan": {
+    "name": "run.failed",
+    "type": "Manual",
+    "type_id": 1,
+    "uid": "run_abc"
+   },
+   "severity": "High",
+   "severity_id": 4,
+   "status": "Failure",
+   "status_id": 2,
+   "time": 1767225617000,
+   "type_name": "Scan Activity: Error",
+   "type_uid": 600706,
+   "unmapped": {
+    "pencore": {
+     "reason": "scan failed",
+     "run_id": "run_abc",
+     "seq": 18,
+     "type": "run.failed"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-monitor",
+     "type_id": 1,
+     "uid": "monitor-path"
+    },
+    "created_time": 1767225600000,
+    "desc": "open",
+    "title": "monitor.path_appeared",
+    "uid": "way-1"
+   },
+   "message": "monitor path_appeared",
+   "metadata": {
+    "event_code": "monitor.path_appeared",
+    "original_event_uid": "1",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_8a69850c8ad2e6d0c09b54cfb2b45980",
+    "version": "1.10.0"
+   },
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225600000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 1,
+     "type": "monitor.path_appeared"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "falco",
+     "type_id": 1,
+     "uid": "falco"
+    },
+    "attacks": [
+     {
+      "sub_technique": {
+       "uid": "T1552.007"
+      },
+      "technique": {
+       "uid": "T1552"
+      }
+     }
+    ],
+    "created_time": 1767225600000,
+    "desc": "falco file read: /etc/shadow in Deployment/shop/web (T1552.007)",
+    "title": "Read sensitive file untrusted",
+    "uid": "snr_0eaee77c0c6c3664efd306a09d0b4ce3"
+   },
+   "is_alert": false,
+   "message": "runtime signal",
+   "metadata": {
+    "event_code": "runtime.signal",
+    "original_event_uid": "1",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_914bea4a6a9f8a11cc77095c5d2b872b",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "hostname": "worker-1",
+     "name": "Deployment/shop/web",
+     "namespace": "shop",
+     "role_id": 1,
+     "type": "runtime",
+     "uid": "Deployment/shop/web"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225600000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "action": "observed",
+     "category": "file",
+     "container": "app",
+     "container_id": "abcdef0123456789",
+     "image": "shop/web:1",
+     "name": "/etc/shadow",
+     "namespace": "shop",
+     "node": "worker-1",
+     "operation": "read",
+     "rule": "Read sensitive file untrusted",
+     "seq": 1,
+     "source": "falco",
+     "technique": "T1552.007",
+     "type": "runtime.signal",
+     "workload": "Deployment/shop/web"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-monitor",
+     "type_id": 1,
+     "uid": "monitor-source"
+    },
+    "created_time": 1767225602000,
+    "desc": "silent",
+    "title": "monitor.source_silent",
+    "uid": "kubernetes"
+   },
+   "message": "monitor source_silent",
+   "metadata": {
+    "event_code": "monitor.source_silent",
+    "original_event_uid": "3",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_92819c97bd2c7cda9f2a9627b07f9218",
+    "version": "1.10.0"
+   },
+   "severity": "Medium",
+   "severity_id": 3,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225602000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 3,
+     "type": "monitor.source_silent"
+    }
+   }
+  },
+  {
+   "activity_id": 3,
+   "activity_name": "Close",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-monitor",
+     "type_id": 1,
+     "uid": "monitor-path"
+    },
+    "created_time": 1767225613000,
+    "desc": "gone",
+    "title": "monitor.path_gone",
+    "uid": "way-1"
+   },
+   "message": "monitor path_gone",
+   "metadata": {
+    "event_code": "monitor.path_gone",
+    "original_event_uid": "14",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_959661db92a0558baac6fa931567dc63",
+    "version": "1.10.0"
+   },
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225613000,
+   "type_name": "Detection Finding: Close",
+   "type_uid": 200403,
+   "unmapped": {
+    "pencore": {
+     "seq": 14,
+     "type": "monitor.path_gone"
+    }
+   }
+  },
+  {
+   "activity_id": 2,
+   "activity_name": "Update",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-monitor",
+     "type_id": 1,
+     "uid": "monitor-path"
+    },
+    "created_time": 1767225603000,
+    "desc": "proven",
+    "title": "monitor.path_proven",
+    "uid": "way-1"
+   },
+   "message": "monitor path_proven",
+   "metadata": {
+    "event_code": "monitor.path_proven",
+    "original_event_uid": "4",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_aa11df6b816bd59b9b3a1cf740915567",
+    "version": "1.10.0"
+   },
+   "severity": "High",
+   "severity_id": 4,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225603000,
+   "type_name": "Detection Finding: Update",
+   "type_uid": 200402,
+   "unmapped": {
+    "pencore": {
+     "seq": 4,
+     "type": "monitor.path_proven"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-surface",
+     "type_id": 1,
+     "uid": "surface-recheck"
+    },
+    "created_time": 1767225608000,
+    "desc": "example.com expires soon 2027-01-01",
+    "title": "certificate needs review",
+    "uid": "surface.certificate_expiry:example.com:www.example.com"
+   },
+   "is_alert": true,
+   "message": "surface certificate_expiry",
+   "metadata": {
+    "event_code": "surface.certificate_expiry",
+    "original_event_uid": "9",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_aa6f9c2542011e9bda03ee2d643899d2",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "www.example.com",
+     "type": "domain",
+     "uid": "www.example.com"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225608000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "name": "www.example.com",
+     "seq": 9,
+     "type": "surface.certificate_expiry"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-data",
+     "type_id": 1,
+     "uid": "pencore-data"
+    },
+    "created_time": 1767225614000,
+    "desc": "",
+    "title": "data.store_seen",
+    "uid": "aws:s3:bucket/customer-exports"
+   },
+   "is_alert": false,
+   "message": "data store_seen",
+   "metadata": {
+    "event_code": "data.store_seen",
+    "original_event_uid": "15",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_e408b213e3e0a40e16b1ae3153d6aaa2",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "aws:s3:bucket/customer-exports",
+     "type": "data_store",
+     "uid": "aws:s3:bucket/customer-exports"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225614000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 15,
+     "type": "data.store_seen"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-purple-regression",
+     "type_id": 1,
+     "uid": "purple-regression"
+    },
+    "attacks": [
+     {
+      "technique": {
+       "uid": "T1552"
+      }
+     }
+    ],
+    "created_time": 1767225607000,
+    "desc": "continuous purple exercise: was seen, now missed",
+    "title": "T1552",
+    "uid": "ex_0123456789abcdef"
+   },
+   "is_alert": true,
+   "message": "exercise regressed",
+   "metadata": {
+    "event_code": "exercise.regressed",
+    "original_event_uid": "8",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_e96bea12819c3f5f0744fb44105178fd",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "rule-a",
+     "type": "rule",
+     "uid": "rule-a"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225607000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 8,
+     "type": "exercise.regressed"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Vulnerability Finding",
+   "class_uid": 2002,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-cve-index",
+     "type_id": 1,
+     "uid": "cve-index"
+    },
+    "created_time": 1767225611000,
+    "desc": "newly matched inventory",
+    "title": "Apache Log4j2 Remote Code Execution Vulnerability",
+    "uid": "CVE-2021-44228"
+   },
+   "message": "cve new_match",
+   "metadata": {
+    "event_code": "cve.new_match",
+    "original_event_uid": "12",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_f3ab12055f97d7015a09d82403ec26ac",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "Host/web-01",
+     "role_id": 1,
+     "uid": "Host/web-01"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225611000,
+   "type_name": "Vulnerability Finding: Create",
+   "type_uid": 200201,
+   "unmapped": {
+    "pencore": {
+     "seq": 12,
+     "type": "cve.new_match"
+    }
+   },
+   "vulnerabilities": [
+    {
+     "cve": {
+      "uid": "CVE-2021-44228"
+     },
+     "desc": "newly matched inventory",
+     "title": "Apache Log4j2 Remote Code Execution Vulnerability"
+    }
+   ]
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Vulnerability Finding",
+   "class_uid": 2002,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-cve-index",
+     "type_id": 1,
+     "uid": "cve-index"
+    },
+    "created_time": 1767225612000,
+    "desc": "outside collector",
+    "title": "log4j present",
+    "uid": "log4j present"
+   },
+   "message": "discovery found",
+   "metadata": {
+    "event_code": "discovery.found",
+    "original_event_uid": "13",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_fdcfe8d8507af1fa6c89123deaffc259",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "Host/web-02",
+     "role_id": 1,
+     "uid": "Host/web-02"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225612000,
+   "type_name": "Vulnerability Finding: Create",
+   "type_uid": 200201,
+   "unmapped": {
+    "pencore": {
+     "seq": 13,
+     "type": "discovery.found"
+    }
+   },
+   "vulnerabilities": [
+    {
+     "cve": {
+      "uid": "CVE-2021-44228"
+     },
+     "desc": "outside collector",
+     "title": "log4j present"
+    }
+   ]
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Vulnerability Finding",
+   "class_uid": 2002,
+   "finding_info": {
+    "analytic": {
+     "name": "DEP001",
+     "type_id": 1,
+     "uid": "DEP001"
+    },
+    "created_time": 1798211446532,
+    "desc": "44 known vulnerabilities (CVE-2022-34265, CVE-2023-24580, CVE-2022-23833, ...): Django `Trunc()` and `Extract()` database functions vulnerable to SQL Injection",
+    "title": "Vulnerable dependency",
+    "uid": "DEP001:PyPI:django@3.2.0"
+   },
+   "message": "Vulnerable dependency",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_1995606289bd9ea89572c525dc9a3676",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "PyPI:django@3.2.0",
+     "role_id": 1,
+     "type": "DEP001",
+     "uid": "PyPI:django@3.2.0"
+    }
+   ],
+   "severity": "Critical",
+   "severity_id": 5,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Vulnerability Finding: Create",
+   "type_uid": 200201,
+   "unmapped": {
+    "pencore": {
+     "epss": 0.73607,
+     "epss_rank": 0.99491,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-KNOWNBUG",
+       "title": "Known bug, public exploit path",
+       "enter": "Uses a published vulnerability in this package version.",
+       "reach": "What the vulnerability gives, up to running code in your app."
+      }
+     ],
+     "rule_id": "DEP001",
+     "source": "examples/deps/api/requirements.txt"
+    }
+   },
+   "vulnerabilities": [
+    {
+     "cve": {
+      "title": "Vulnerable dependency",
+      "uid": "CVE-2022-34265"
+     },
+     "desc": "44 known vulnerabilities (CVE-2022-34265, CVE-2023-24580, CVE-2022-23833, ...): Django `Trunc()` and `Extract()` database functions vulnerable to SQL Injection",
+     "is_exploit_available": false,
+     "title": "Vulnerable dependency"
+    }
+   ]
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN004",
+    "desc": "volume 'host-root' mounts host path /",
+    "standards": [
+     "Pencore SN004"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN004",
+     "type_id": 1,
+     "uid": "SN004"
+    },
+    "created_time": 1798211446532,
+    "desc": "volume 'host-root' mounts host path /",
+    "title": "hostPath volume",
+    "uid": "SN004:Deployment/shop/web"
+   },
+   "message": "hostPath volume",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_3286704f7ad83e17d2f97d1ad1d957aa",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Replace hostPath with a PersistentVolumeClaim, emptyDir or ConfigMap."
+   },
+   "resources": [
+    {
+     "name": "Deployment/shop/web",
+     "role_id": 1,
+     "type": "SN004",
+     "uid": "Deployment/shop/web"
+    }
+   ],
+   "severity": "High",
+   "severity_id": 4,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-BREAKOUT",
+       "title": "Out of the container, onto the machine",
+       "enter": "Reads and writes the node's folder through the mounted path.",
+       "reach": "Files of the node and of other pods, up to running code on the node."
+      }
+     ],
+     "rule_id": "SN004",
+     "source": "examples/vulnerable/app.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN034",
+    "desc": "kube-apiserver is Kubernetes 1.31, past end of life: no more security fixes",
+    "standards": [
+     "Pencore SN034"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN034",
+     "type_id": 1,
+     "uid": "SN034"
+    },
+    "created_time": 1798211446532,
+    "desc": "kube-apiserver is Kubernetes 1.31, past end of life: no more security fixes",
+    "title": "Kubernetes past end of life",
+    "uid": "SN034:Pod/kube-system/kube-apiserver"
+   },
+   "message": "Kubernetes past end of life",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_34183148eb3afdb4af1c8b775fedba46",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Upgrade one minor version at a time to a supported release (the newest three minors)."
+   },
+   "resources": [
+    {
+     "name": "Pod/kube-system/kube-apiserver",
+     "role_id": 1,
+     "type": "SN034",
+     "uid": "Pod/kube-system/kube-apiserver"
+    }
+   ],
+   "severity": "High",
+   "severity_id": 4,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-KNOWNBUG",
+       "title": "Known bug, public exploit path",
+       "enter": "Uses a vulnerability that this version will never get a fix for.",
+       "reach": "Up to the control plane or the nodes."
+      }
+     ],
+     "rule_id": "SN034",
+     "source": "examples/vulnerable/cluster.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN010",
+    "desc": "container 'web' env 'DB_PASSWORD' holds a literal secret",
+    "standards": [
+     "Pencore SN010"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN010",
+     "type_id": 1,
+     "uid": "SN010"
+    },
+    "created_time": 1798211446532,
+    "desc": "container 'web' env 'DB_PASSWORD' holds a literal secret",
+    "title": "Secret in plain env",
+    "uid": "SN010:Deployment/shop/web"
+   },
+   "message": "Secret in plain env",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_35fb9486c77ac739c05275f75cf9a305",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Move the value into a Secret object and read it with env.valueFrom.secretKeyRef."
+   },
+   "resources": [
+    {
+     "name": "Deployment/shop/web",
+     "role_id": 1,
+     "type": "SN010",
+     "uid": "Deployment/shop/web"
+    }
+   ],
+   "severity": "High",
+   "severity_id": 4,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-HANDOVER",
+       "title": "A secret handed out",
+       "enter": "Reads the password from the manifest, the pod spec or the process environment.",
+       "reach": "Every system that accepts that password."
+      }
+     ],
+     "rule_id": "SN010",
+     "source": "examples/vulnerable/app.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN002",
+    "desc": "container 'job' allows privilege escalation",
+    "standards": [
+     "Pencore SN002"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN002",
+     "type_id": 1,
+     "uid": "SN002"
+    },
+    "created_time": 1798211446532,
+    "desc": "container 'job' allows privilege escalation",
+    "title": "Privilege escalation allowed",
+    "uid": "SN002:CronJob/ops/nightly"
+   },
+   "message": "Privilege escalation allowed",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_36eb19a61b3009b1965da7a96b8c9cdf",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Set securityContext.allowPrivilegeEscalation: false."
+   },
+   "resources": [
+    {
+     "name": "CronJob/ops/nightly",
+     "role_id": 1,
+     "type": "SN002",
+     "uid": "CronJob/ops/nightly"
+    }
+   ],
+   "severity": "Medium",
+   "severity_id": 3,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-ACCESSOVER",
+       "title": "More rights than the job needs",
+       "enter": "Runs a setuid program inside the container.",
+       "reach": "Goes from a normal user to root in the container."
+      }
+     ],
+     "rule_id": "SN002",
+     "source": "examples/vulnerable/cluster.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Vulnerability Finding",
+   "class_uid": 2002,
+   "finding_info": {
+    "analytic": {
+     "name": "DEP001",
+     "type_id": 1,
+     "uid": "DEP001"
+    },
+    "created_time": 1798211446532,
+    "desc": "4 known vulnerabilities (CVE-2021-23337, CVE-2020-28500, CVE-2026-4800, ...): Command Injection in lodash",
+    "title": "Vulnerable dependency",
+    "uid": "DEP001:npm:lodash@4.17.20"
+   },
+   "message": "Vulnerable dependency",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_3d6db4a7db508d833ea792ceba44d05e",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "npm:lodash@4.17.20",
+     "role_id": 1,
+     "type": "DEP001",
+     "uid": "npm:lodash@4.17.20"
+    }
+   ],
+   "severity": "High",
+   "severity_id": 4,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Vulnerability Finding: Create",
+   "type_uid": 200201,
+   "unmapped": {
+    "pencore": {
+     "epss": 0.20608,
+     "epss_rank": 0.97657,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-KNOWNBUG",
+       "title": "Known bug, public exploit path",
+       "enter": "Uses a published vulnerability in this package version.",
+       "reach": "What the vulnerability gives, up to running code in your app."
+      }
+     ],
+     "rule_id": "DEP001",
+     "source": "examples/deps/web/package-lock.json"
+    }
+   },
+   "vulnerabilities": [
+    {
+     "cve": {
+      "title": "Vulnerable dependency",
+      "uid": "CVE-2021-23337"
+     },
+     "desc": "4 known vulnerabilities (CVE-2021-23337, CVE-2020-28500, CVE-2026-4800, ...): Command Injection in lodash",
+     "is_exploit_available": false,
+     "title": "Vulnerable dependency"
+    }
+   ]
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Vulnerability Finding",
+   "class_uid": 2002,
+   "finding_info": {
+    "analytic": {
+     "name": "DEP001",
+     "type_id": 1,
+     "uid": "DEP001"
+    },
+    "created_time": 1798211446532,
+    "desc": "1 known vulnerability (CVE-2026-24765): PHPUnit Vulnerable to Unsafe Deserialization in PHPT Code Coverage Handling",
+    "title": "Vulnerable dependency",
+    "uid": "DEP001:Packagist:phpunit/phpunit@10.5.0"
+   },
+   "message": "Vulnerable dependency",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_3e9776a70dffc805a29bb6d077491ab7",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "Packagist:phpunit/phpunit@10.5.0",
+     "role_id": 1,
+     "type": "DEP001",
+     "uid": "Packagist:phpunit/phpunit@10.5.0"
+    }
+   ],
+   "severity": "High",
+   "severity_id": 4,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Vulnerability Finding: Create",
+   "type_uid": 200201,
+   "unmapped": {
+    "pencore": {
+     "epss": 0.00381,
+     "epss_rank": 0.33987,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-KNOWNBUG",
+       "title": "Known bug, public exploit path",
+       "enter": "Uses a published vulnerability in this package version.",
+       "reach": "What the vulnerability gives, up to running code in your app."
+      }
+     ],
+     "rule_id": "DEP001",
+     "source": "examples/deps/php/composer.lock"
+    }
+   },
+   "vulnerabilities": [
+    {
+     "cve": {
+      "title": "Vulnerable dependency",
+      "uid": "CVE-2026-24765"
+     },
+     "desc": "1 known vulnerability (CVE-2026-24765): PHPUnit Vulnerable to Unsafe Deserialization in PHPT Code Coverage Handling",
+     "is_exploit_available": false,
+     "title": "Vulnerable dependency"
+    }
+   ]
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN006",
+    "desc": "container 'web' image 'nginx:latest' is not pinned",
+    "standards": [
+     "Pencore SN006"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN006",
+     "type_id": 1,
+     "uid": "SN006"
+    },
+    "created_time": 1798211446532,
+    "desc": "container 'web' image 'nginx:latest' is not pinned",
+    "title": "Unpinned image tag",
+    "uid": "SN006:Deployment/shop/web"
+   },
+   "message": "Unpinned image tag",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_7e8ca06c593be69aafc2e0ad4b0611ad",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Pin the image to a version tag or, better, an @sha256 digest."
+   },
+   "resources": [
+    {
+     "name": "Deployment/shop/web",
+     "role_id": 1,
+     "type": "SN006",
+     "uid": "Deployment/shop/web"
+    }
+   ],
+   "severity": "Low",
+   "severity_id": 2,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-SWAPOVER",
+       "title": "Trusted code swapped",
+       "enter": "Pushes a changed image under the same tag.",
+       "reach": "The next restart runs the attacker's image with this app's rights."
+      }
+     ],
+     "rule_id": "SN006",
+     "source": "examples/vulnerable/app.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN040",
+    "desc": "Redis container 'redis': Redis has no requirepass/ACL: any pod (or anyone if exposed) can read and write all keys",
+    "standards": [
+     "Pencore SN040"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN040",
+     "type_id": 1,
+     "uid": "SN040"
+    },
+    "created_time": 1798211446532,
+    "desc": "Redis container 'redis': Redis has no requirepass/ACL: any pod (or anyone if exposed) can read and write all keys",
+    "title": "Database without authentication",
+    "uid": "SN040:Deployment/shop/cache"
+   },
+   "message": "Database without authentication",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_83a7e050d80156d4ddb4a96762c577df",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Set a strong password from a Secret (POSTGRES_PASSWORD, MYSQL_ROOT_PASSWORD, MONGO_INITDB_ROOT_PASSWORD, REDIS_PASSWORD / requirepass, xpack security on) and rotate any client that used no password."
+   },
+   "resources": [
+    {
+     "name": "Deployment/shop/cache",
+     "role_id": 1,
+     "type": "SN040",
+     "uid": "Deployment/shop/cache"
+    }
+   ],
+   "severity": "Critical",
+   "severity_id": 5,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-UNAUTHORIZE",
+       "title": "No valid login needed",
+       "enter": "Connects to the database; it asks for no password.",
+       "reach": "The database, as its owner."
+      },
+      {
+       "code": "SNB-DATASPILL",
+       "title": "Data readable by outsiders",
+       "enter": "Reads and copies every record.",
+       "reach": "All customer and company data in it."
+      }
+     ],
+     "rule_id": "SN040",
+     "source": "examples/vulnerable/db.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Vulnerability Finding",
+   "class_uid": 2002,
+   "finding_info": {
+    "analytic": {
+     "name": "DEP001",
+     "type_id": 1,
+     "uid": "DEP001"
+    },
+    "created_time": 1798211446532,
+    "desc": "4 exploited in the wild (CISA KEV); 33 known vulnerabilities (CVE-2018-7600, CVE-2018-7602, CVE-2019-6340, ...): Drupal Core Remote Code Execution Vulnerability",
+    "title": "Vulnerable dependency",
+    "uid": "DEP001:Packagist:drupal/drupal@7.31"
+   },
+   "message": "Vulnerable dependency",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_d05a8be87272f5080eb7ff35123abd4a",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "Packagist:drupal/drupal@7.31",
+     "role_id": 1,
+     "type": "DEP001",
+     "uid": "Packagist:drupal/drupal@7.31"
+    }
+   ],
+   "severity": "Critical",
+   "severity_id": 5,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Vulnerability Finding: Create",
+   "type_uid": 200201,
+   "unmapped": {
+    "pencore": {
+     "epss": 0.99991,
+     "epss_rank": 0.99984,
+     "exploited": true,
+     "ransomware": true,
+     "reasons": [
+      {
+       "code": "SNB-KNOWNBUG",
+       "title": "Known bug, public exploit path",
+       "enter": "Uses a published vulnerability in this package version.",
+       "reach": "What the vulnerability gives, up to running code in your app."
+      }
+     ],
+     "rule_id": "DEP001",
+     "source": "/tmp/opencode/kev-drupal/composer.lock"
+    }
+   },
+   "vulnerabilities": [
+    {
+     "cve": {
+      "title": "Vulnerable dependency",
+      "uid": "CVE-2018-7600"
+     },
+     "desc": "4 exploited in the wild (CISA KEV); 33 known vulnerabilities (CVE-2018-7600, CVE-2018-7602, CVE-2019-6340, ...): Drupal Core Remote Code Execution Vulnerability",
+     "is_exploit_available": true,
+     "title": "Vulnerable dependency"
+    }
+   ]
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN013",
+    "desc": "binds cluster-admin to ServiceAccount/web-sa",
+    "standards": [
+     "Pencore SN013"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN013",
+     "type_id": 1,
+     "uid": "SN013"
+    },
+    "created_time": 1798211446532,
+    "desc": "binds cluster-admin to ServiceAccount/web-sa",
+    "title": "cluster-admin binding",
+    "uid": "SN013:ClusterRoleBinding/_cluster/web-admin"
+   },
+   "message": "cluster-admin binding",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_e098f7943543df292153be23335a971e",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Bind a narrow Role instead of cluster-admin."
+   },
+   "resources": [
+    {
+     "name": "ClusterRoleBinding/_cluster/web-admin",
+     "role_id": 1,
+     "type": "SN013",
+     "uid": "ClusterRoleBinding/_cluster/web-admin"
+    }
+   ],
+   "severity": "Critical",
+   "severity_id": 5,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-TAKEOVER",
+       "title": "Becomes the owner",
+       "enter": "Takes the one user, group or service account that is bound here.",
+       "reach": "The whole cluster: every namespace, secret and node."
+      }
+     ],
+     "rule_id": "SN013",
+     "source": "examples/vulnerable/app.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN001",
+    "desc": "container 'web' is privileged",
+    "standards": [
+     "Pencore SN001"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN001",
+     "type_id": 1,
+     "uid": "SN001"
+    },
+    "created_time": 1798211446532,
+    "desc": "container 'web' is privileged",
+    "title": "Privileged container",
+    "uid": "SN001:Deployment/shop/web"
+   },
+   "message": "Privileged container",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_e931cebc52637ff5ae5a212776eede7b",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Set securityContext.privileged: false."
+   },
+   "resources": [
+    {
+     "name": "Deployment/shop/web",
+     "role_id": 1,
+     "type": "SN001",
+     "uid": "Deployment/shop/web"
+    }
+   ],
+   "severity": "Critical",
+   "severity_id": 5,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-BREAKOUT",
+       "title": "Out of the container, onto the machine",
+       "enter": "Any code run in this container opens the node's own devices and disks.",
+       "reach": "Root on the node, and every pod and secret on it."
+      },
+      {
+       "code": "SNB-TAKEOVER",
+       "title": "Becomes the owner",
+       "enter": "Reads the node's own credentials after the escape.",
+       "reach": "From one node towards the whole cluster."
+      }
+     ],
+     "rule_id": "SN001",
+     "source": "examples/vulnerable/app.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN011",
+    "desc": "service account token is auto-mounted",
+    "standards": [
+     "Pencore SN011"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN011",
+     "type_id": 1,
+     "uid": "SN011"
+    },
+    "created_time": 1798211446532,
+    "desc": "service account token is auto-mounted",
+    "title": "Token auto-mount",
+    "uid": "SN011:CronJob/ops/nightly"
+   },
+   "message": "Token auto-mount",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_f04c5ddf519e98d2f8ee8b39a5707a4a",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Set automountServiceAccountToken: false unless the app calls the Kubernetes API."
+   },
+   "resources": [
+    {
+     "name": "CronJob/ops/nightly",
+     "role_id": 1,
+     "type": "SN011",
+     "uid": "CronJob/ops/nightly"
+    }
+   ],
+   "severity": "Medium",
+   "severity_id": 3,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-HANDOVER",
+       "title": "A secret handed out",
+       "enter": "Reads the service account token that is mounted in the pod.",
+       "reach": "The Kubernetes API, as this workload."
+      }
+     ],
+     "rule_id": "SN011",
+     "source": "examples/vulnerable/cluster.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Vulnerability Finding",
+   "class_uid": 2002,
+   "finding_info": {
+    "analytic": {
+     "name": "DEP001",
+     "type_id": 1,
+     "uid": "DEP001"
+    },
+    "created_time": 1798211446532,
+    "desc": "36 known vulnerabilities (CVE-2020-7471, CVE-2019-19844, CVE-2019-14234, ...): SQL injection in Django",
+    "title": "Vulnerable dependency",
+    "uid": "DEP001:PyPI:django@1.11.0"
+   },
+   "message": "Vulnerable dependency",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_f63df2bf14a721d109e2969879fa0215",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "PyPI:django@1.11.0",
+     "role_id": 1,
+     "type": "DEP001",
+     "uid": "PyPI:django@1.11.0"
+    }
+   ],
+   "severity": "Critical",
+   "severity_id": 5,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Vulnerability Finding: Create",
+   "type_uid": 200201,
+   "unmapped": {
+    "pencore": {
+     "epss": 0.65575,
+     "epss_rank": 0.993,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-KNOWNBUG",
+       "title": "Known bug, public exploit path",
+       "enter": "Uses a published vulnerability in this package version.",
+       "reach": "What the vulnerability gives, up to running code in your app."
+      }
+     ],
+     "rule_id": "DEP001",
+     "source": "/tmp/opencode/kev-fixture6/requirements.txt"
+    }
+   },
+   "vulnerabilities": [
+    {
+     "cve": {
+      "title": "Vulnerable dependency",
+      "uid": "CVE-2020-7471"
+     },
+     "desc": "36 known vulnerabilities (CVE-2020-7471, CVE-2019-19844, CVE-2019-14234, ...): SQL injection in Django",
+     "is_exploit_available": false,
+     "title": "Vulnerable dependency"
+    }
+   ]
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Vulnerability Finding",
+   "class_uid": 2002,
+   "finding_info": {
+    "analytic": {
+     "name": "SCN103",
+     "type_id": 1,
+     "uid": "SCN103"
+    },
+    "created_time": 1798211446532,
+    "desc": "reported by semgrep; a lead until the mirror proves it",
+    "title": "semgrep: python.django.security.injection.sql raw SQL",
+    "uid": "SCN103:app/views.py:12"
+   },
+   "message": "semgrep: python.django.security.injection.sql raw SQL",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_fb180423ee6c7226cc72d8e94e9021d7",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "app/views.py:12",
+     "role_id": 1,
+     "type": "SCN103",
+     "uid": "app/views.py:12"
+    }
+   ],
+   "severity": "High",
+   "severity_id": 4,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Vulnerability Finding: Create",
+   "type_uid": 200201,
+   "unmapped": {
+    "pencore": {
+     "epss": 0.42,
+     "epss_rank": 0,
+     "exploited": true,
+     "ransomware": false,
+     "rule_id": "SCN103",
+     "source": "semgrep"
+    }
+   },
+   "vulnerabilities": [
+    {
+     "cve": {
+      "title": "semgrep: python.django.security.injection.sql raw SQL",
+      "uid": "CVE-2024-1234"
+     },
+     "desc": "reported by semgrep; a lead until the mirror proves it",
+     "is_exploit_available": true,
+     "title": "semgrep: python.django.security.injection.sql raw SQL"
+    }
+   ]
+  }
+ ]
+}

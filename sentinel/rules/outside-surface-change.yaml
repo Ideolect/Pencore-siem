@@ -1,0 +1,27 @@
+# Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+id: outside-surface-change
+name: Outside surface changed
+description: A certificate entered its expiry window, or a new outside subdomain was observed.
+severity: High
+query: |
+  // Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+  // outside-surface-change: Outside surface changed
+  PencoreOCSF_CL
+  | where class_uid == 2004 and (metadata["event_code"] == "surface.certificate_expiry"
+      or metadata["event_code"] == "surface.new_subdomain") and is_alert == true
+  | project TimeGenerated, metadata_uid = tostring(metadata["uid"]), finding_uid = tostring(finding_info["uid"]), rule = tostring(finding_info["analytic"]["name"]), title = tostring(finding_info["title"]), event_code = tostring(metadata["event_code"]), severity_id
+  | take 100
+queryFrequency: PT5M
+queryPeriod: PT5M
+triggerOperator: GreaterThan
+triggerThreshold: 0
+suppressionDuration: PT5M
+suppressionEnabled: false
+tactics: []
+techniques: []
+incidentConfiguration:
+  createIncident: true
+  groupingConfiguration:
+    enabled: false
+eventGroupingSettings:
+  aggregationKind: AlertPerResult
