@@ -1,0 +1,213 @@
+{
+ "mark": "Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)",
+ "id": "outside-surface-change",
+ "description": "A certificate entered its expiry window or a new outside name appeared.",
+ "events": [
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-surface",
+     "type_id": 1,
+     "uid": "surface-recheck"
+    },
+    "created_time": 1767225608000,
+    "desc": "example.com expires soon 2027-01-01",
+    "title": "certificate needs review",
+    "uid": "surface.certificate_expiry:example.com:www.example.com"
+   },
+   "is_alert": true,
+   "message": "surface certificate_expiry",
+   "metadata": {
+    "event_code": "surface.certificate_expiry",
+    "original_event_uid": "9",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_aa6f9c2542011e9bda03ee2d643899d2",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "www.example.com",
+     "type": "domain",
+     "uid": "www.example.com"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225608000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "name": "www.example.com",
+     "seq": 9,
+     "type": "surface.certificate_expiry"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-surface",
+     "type_id": 1,
+     "uid": "surface-recheck"
+    },
+    "created_time": 1767225609000,
+    "desc": "example.com observed",
+    "title": "outside name observed",
+    "uid": "surface.new_subdomain:example.com:new.example.com"
+   },
+   "is_alert": true,
+   "message": "surface new_subdomain",
+   "metadata": {
+    "event_code": "surface.new_subdomain",
+    "original_event_uid": "10",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_5fb3ddcf5e8ee4ad2e7e9d9982d19747",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "new.example.com",
+     "type": "domain",
+     "uid": "new.example.com"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225609000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "name": "new.example.com",
+     "seq": 10,
+     "type": "surface.new_subdomain"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-monitor",
+     "type_id": 1,
+     "uid": "monitor-path"
+    },
+    "created_time": 1767225600000,
+    "desc": "open",
+    "title": "monitor.path_appeared",
+    "uid": "way-1"
+   },
+   "message": "monitor path_appeared",
+   "metadata": {
+    "event_code": "monitor.path_appeared",
+    "original_event_uid": "1",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_8a69850c8ad2e6d0c09b54cfb2b45980",
+    "version": "1.10.0"
+   },
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225600000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 1,
+     "type": "monitor.path_appeared"
+    }
+   }
+  },
+  {
+   "activity_id": 3,
+   "activity_name": "Close",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-lifecycle",
+     "type_id": 1,
+     "uid": "pencore-lifecycle"
+    },
+    "created_time": 1767225601000,
+    "desc": "",
+    "title": "pencore-new-critical",
+    "uid": "pencore-new-critical"
+   },
+   "is_alert": false,
+   "message": "alert resolved",
+   "metadata": {
+    "event_code": "alert.resolved",
+    "original_event_uid": "2",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_13cbc14af0ef90d983d2e6c8850ceaac",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "pencore-new-critical",
+     "type": "rule",
+     "uid": "pencore-new-critical"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225601000,
+   "type_name": "Detection Finding: Close",
+   "type_uid": 200403,
+   "unmapped": {
+    "pencore": {
+     "seq": 2,
+     "type": "alert.resolved"
+    }
+   }
+  }
+ ],
+ "expected": [
+  "sne_aa6f9c2542011e9bda03ee2d643899d2",
+  "sne_5fb3ddcf5e8ee4ad2e7e9d9982d19747"
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "mark": "Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)",
+ "id": "detection-coverage-gap",
+ "description": "A continuous exercise missed a technique that was previously seen, or a monitor source stopped reporting.",
+ "events": [
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-purple-regression",
+     "type_id": 1,
+     "uid": "purple-regression"
+    },
+    "attacks": [
+     {
+      "technique": {
+       "uid": "T1552"
+      }
+     }
+    ],
+    "created_time": 1767225607000,
+    "desc": "continuous purple exercise: was seen, now missed",
+    "title": "T1552",
+    "uid": "ex_0123456789abcdef"
+   },
+   "is_alert": true,
+   "message": "exercise regressed",
+   "metadata": {
+    "event_code": "exercise.regressed",
+    "original_event_uid": "8",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_e96bea12819c3f5f0744fb44105178fd",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "rule-a",
+     "type": "rule",
+     "uid": "rule-a"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225607000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 8,
+     "type": "exercise.regressed"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-monitor",
+     "type_id": 1,
+     "uid": "monitor-source"
+    },
+    "created_time": 1767225604000,
+    "desc": "silent",
+    "title": "monitor.source_silent",
+    "uid": "kubernetes"
+   },
+   "message": "monitor source_silent",
+   "metadata": {
+    "event_code": "monitor.source_silent",
+    "original_event_uid": "5",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_158a0da47c7a82492eb4506760e0d3e1",
+    "version": "1.10.0"
+   },
+   "severity": "Medium",
+   "severity_id": 3,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225604000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 5,
+     "type": "monitor.source_silent"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-monitor",
+     "type_id": 1,
+     "uid": "monitor-source"
+    },
+    "created_time": 1767225602000,
+    "desc": "silent",
+    "title": "monitor.source_silent",
+    "uid": "kubernetes"
+   },
+   "message": "monitor source_silent",
+   "metadata": {
+    "event_code": "monitor.source_silent",
+    "original_event_uid": "3",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_92819c97bd2c7cda9f2a9627b07f9218",
+    "version": "1.10.0"
+   },
+   "severity": "Medium",
+   "severity_id": 3,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225602000,
+   "type_name": "Detection Finding: Create",
+   "type_uid": 200401,
+   "unmapped": {
+    "pencore": {
+     "seq": 3,
+     "type": "monitor.source_silent"
+    }
+   }
+  },
+  {
+   "activity_id": 3,
+   "activity_name": "Close",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-monitor",
+     "type_id": 1,
+     "uid": "monitor-path"
+    },
+    "created_time": 1767225613000,
+    "desc": "gone",
+    "title": "monitor.path_gone",
+    "uid": "way-1"
+   },
+   "message": "monitor path_gone",
+   "metadata": {
+    "event_code": "monitor.path_gone",
+    "original_event_uid": "14",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_959661db92a0558baac6fa931567dc63",
+    "version": "1.10.0"
+   },
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225613000,
+   "type_name": "Detection Finding: Close",
+   "type_uid": 200403,
+   "unmapped": {
+    "pencore": {
+     "seq": 14,
+     "type": "monitor.path_gone"
+    }
+   }
+  },
+  {
+   "activity_id": 3,
+   "activity_name": "Close",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Detection Finding",
+   "class_uid": 2004,
+   "finding_info": {
+    "analytic": {
+     "name": "pencore-lifecycle",
+     "type_id": 1,
+     "uid": "pencore-lifecycle"
+    },
+    "created_time": 1767225601000,
+    "desc": "",
+    "title": "pencore-new-critical",
+    "uid": "pencore-new-critical"
+   },
+   "is_alert": false,
+   "message": "alert resolved",
+   "metadata": {
+    "event_code": "alert.resolved",
+    "original_event_uid": "2",
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "sne_13cbc14af0ef90d983d2e6c8850ceaac",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "pencore-new-critical",
+     "type": "rule",
+     "uid": "pencore-new-critical"
+    }
+   ],
+   "severity": "Informational",
+   "severity_id": 1,
+   "status": "Success",
+   "status_id": 1,
+   "time": 1767225601000,
+   "type_name": "Detection Finding: Close",
+   "type_uid": 200403,
+   "unmapped": {
+    "pencore": {
+     "seq": 2,
+     "type": "alert.resolved"
+    }
+   }
+  }
+ ],
+ "expected": [
+  "sne_e96bea12819c3f5f0744fb44105178fd",
+  "sne_158a0da47c7a82492eb4506760e0d3e1",
+  "sne_92819c97bd2c7cda9f2a9627b07f9218"
+ ]
+}

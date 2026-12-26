@@ -1,0 +1,756 @@
+{
+ "mark": "Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)",
+ "id": "owner-takeover-reason",
+ "description": "Compliance Finding whose Pencore reasons include owner takeover or a handed-out secret.",
+ "events": [
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN001",
+    "desc": "container 'web' is privileged",
+    "standards": [
+     "Pencore SN001"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN001",
+     "type_id": 1,
+     "uid": "SN001"
+    },
+    "created_time": 1798211446532,
+    "desc": "container 'web' is privileged",
+    "title": "Privileged container",
+    "uid": "SN001:Deployment/shop/web"
+   },
+   "message": "Privileged container",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_e931cebc52637ff5ae5a212776eede7b",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Set securityContext.privileged: false."
+   },
+   "resources": [
+    {
+     "name": "Deployment/shop/web",
+     "role_id": 1,
+     "type": "SN001",
+     "uid": "Deployment/shop/web"
+    }
+   ],
+   "severity": "Critical",
+   "severity_id": 5,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-BREAKOUT",
+       "title": "Out of the container, onto the machine",
+       "enter": "Any code run in this container opens the node's own devices and disks.",
+       "reach": "Root on the node, and every pod and secret on it."
+      },
+      {
+       "code": "SNB-TAKEOVER",
+       "title": "Becomes the owner",
+       "enter": "Reads the node's own credentials after the escape.",
+       "reach": "From one node towards the whole cluster."
+      }
+     ],
+     "rule_id": "SN001",
+     "source": "examples/vulnerable/app.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN013",
+    "desc": "binds cluster-admin to ServiceAccount/web-sa",
+    "standards": [
+     "Pencore SN013"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN013",
+     "type_id": 1,
+     "uid": "SN013"
+    },
+    "created_time": 1798211446532,
+    "desc": "binds cluster-admin to ServiceAccount/web-sa",
+    "title": "cluster-admin binding",
+    "uid": "SN013:ClusterRoleBinding/_cluster/web-admin"
+   },
+   "message": "cluster-admin binding",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_e098f7943543df292153be23335a971e",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Bind a narrow Role instead of cluster-admin."
+   },
+   "resources": [
+    {
+     "name": "ClusterRoleBinding/_cluster/web-admin",
+     "role_id": 1,
+     "type": "SN013",
+     "uid": "ClusterRoleBinding/_cluster/web-admin"
+    }
+   ],
+   "severity": "Critical",
+   "severity_id": 5,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-TAKEOVER",
+       "title": "Becomes the owner",
+       "enter": "Takes the one user, group or service account that is bound here.",
+       "reach": "The whole cluster: every namespace, secret and node."
+      }
+     ],
+     "rule_id": "SN013",
+     "source": "examples/vulnerable/app.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN040",
+    "desc": "Redis container 'redis': Redis has no requirepass/ACL: any pod (or anyone if exposed) can read and write all keys",
+    "standards": [
+     "Pencore SN040"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN040",
+     "type_id": 1,
+     "uid": "SN040"
+    },
+    "created_time": 1798211446532,
+    "desc": "Redis container 'redis': Redis has no requirepass/ACL: any pod (or anyone if exposed) can read and write all keys",
+    "title": "Database without authentication",
+    "uid": "SN040:Deployment/shop/cache"
+   },
+   "message": "Database without authentication",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_83a7e050d80156d4ddb4a96762c577df",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Set a strong password from a Secret (POSTGRES_PASSWORD, MYSQL_ROOT_PASSWORD, MONGO_INITDB_ROOT_PASSWORD, REDIS_PASSWORD / requirepass, xpack security on) and rotate any client that used no password."
+   },
+   "resources": [
+    {
+     "name": "Deployment/shop/cache",
+     "role_id": 1,
+     "type": "SN040",
+     "uid": "Deployment/shop/cache"
+    }
+   ],
+   "severity": "Critical",
+   "severity_id": 5,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-UNAUTHORIZE",
+       "title": "No valid login needed",
+       "enter": "Connects to the database; it asks for no password.",
+       "reach": "The database, as its owner."
+      },
+      {
+       "code": "SNB-DATASPILL",
+       "title": "Data readable by outsiders",
+       "enter": "Reads and copies every record.",
+       "reach": "All customer and company data in it."
+      }
+     ],
+     "rule_id": "SN040",
+     "source": "examples/vulnerable/db.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN004",
+    "desc": "volume 'host-root' mounts host path /",
+    "standards": [
+     "Pencore SN004"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN004",
+     "type_id": 1,
+     "uid": "SN004"
+    },
+    "created_time": 1798211446532,
+    "desc": "volume 'host-root' mounts host path /",
+    "title": "hostPath volume",
+    "uid": "SN004:Deployment/shop/web"
+   },
+   "message": "hostPath volume",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_3286704f7ad83e17d2f97d1ad1d957aa",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Replace hostPath with a PersistentVolumeClaim, emptyDir or ConfigMap."
+   },
+   "resources": [
+    {
+     "name": "Deployment/shop/web",
+     "role_id": 1,
+     "type": "SN004",
+     "uid": "Deployment/shop/web"
+    }
+   ],
+   "severity": "High",
+   "severity_id": 4,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-BREAKOUT",
+       "title": "Out of the container, onto the machine",
+       "enter": "Reads and writes the node's folder through the mounted path.",
+       "reach": "Files of the node and of other pods, up to running code on the node."
+      }
+     ],
+     "rule_id": "SN004",
+     "source": "examples/vulnerable/app.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN034",
+    "desc": "kube-apiserver is Kubernetes 1.31, past end of life: no more security fixes",
+    "standards": [
+     "Pencore SN034"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN034",
+     "type_id": 1,
+     "uid": "SN034"
+    },
+    "created_time": 1798211446532,
+    "desc": "kube-apiserver is Kubernetes 1.31, past end of life: no more security fixes",
+    "title": "Kubernetes past end of life",
+    "uid": "SN034:Pod/kube-system/kube-apiserver"
+   },
+   "message": "Kubernetes past end of life",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_34183148eb3afdb4af1c8b775fedba46",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Upgrade one minor version at a time to a supported release (the newest three minors)."
+   },
+   "resources": [
+    {
+     "name": "Pod/kube-system/kube-apiserver",
+     "role_id": 1,
+     "type": "SN034",
+     "uid": "Pod/kube-system/kube-apiserver"
+    }
+   ],
+   "severity": "High",
+   "severity_id": 4,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-KNOWNBUG",
+       "title": "Known bug, public exploit path",
+       "enter": "Uses a vulnerability that this version will never get a fix for.",
+       "reach": "Up to the control plane or the nodes."
+      }
+     ],
+     "rule_id": "SN034",
+     "source": "examples/vulnerable/cluster.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN002",
+    "desc": "container 'job' allows privilege escalation",
+    "standards": [
+     "Pencore SN002"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN002",
+     "type_id": 1,
+     "uid": "SN002"
+    },
+    "created_time": 1798211446532,
+    "desc": "container 'job' allows privilege escalation",
+    "title": "Privilege escalation allowed",
+    "uid": "SN002:CronJob/ops/nightly"
+   },
+   "message": "Privilege escalation allowed",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_36eb19a61b3009b1965da7a96b8c9cdf",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Set securityContext.allowPrivilegeEscalation: false."
+   },
+   "resources": [
+    {
+     "name": "CronJob/ops/nightly",
+     "role_id": 1,
+     "type": "SN002",
+     "uid": "CronJob/ops/nightly"
+    }
+   ],
+   "severity": "Medium",
+   "severity_id": 3,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-ACCESSOVER",
+       "title": "More rights than the job needs",
+       "enter": "Runs a setuid program inside the container.",
+       "reach": "Goes from a normal user to root in the container."
+      }
+     ],
+     "rule_id": "SN002",
+     "source": "examples/vulnerable/cluster.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN006",
+    "desc": "container 'web' image 'nginx:latest' is not pinned",
+    "standards": [
+     "Pencore SN006"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN006",
+     "type_id": 1,
+     "uid": "SN006"
+    },
+    "created_time": 1798211446532,
+    "desc": "container 'web' image 'nginx:latest' is not pinned",
+    "title": "Unpinned image tag",
+    "uid": "SN006:Deployment/shop/web"
+   },
+   "message": "Unpinned image tag",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_7e8ca06c593be69aafc2e0ad4b0611ad",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Pin the image to a version tag or, better, an @sha256 digest."
+   },
+   "resources": [
+    {
+     "name": "Deployment/shop/web",
+     "role_id": 1,
+     "type": "SN006",
+     "uid": "Deployment/shop/web"
+    }
+   ],
+   "severity": "Low",
+   "severity_id": 2,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-SWAPOVER",
+       "title": "Trusted code swapped",
+       "enter": "Pushes a changed image under the same tag.",
+       "reach": "The next restart runs the attacker's image with this app's rights."
+      }
+     ],
+     "rule_id": "SN006",
+     "source": "examples/vulnerable/app.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Vulnerability Finding",
+   "class_uid": 2002,
+   "finding_info": {
+    "analytic": {
+     "name": "SCN103",
+     "type_id": 1,
+     "uid": "SCN103"
+    },
+    "created_time": 1798211446532,
+    "desc": "reported by semgrep; a lead until the mirror proves it",
+    "title": "semgrep: python.django.security.injection.sql raw SQL",
+    "uid": "SCN103:app/views.py:12"
+   },
+   "message": "semgrep: python.django.security.injection.sql raw SQL",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_fb180423ee6c7226cc72d8e94e9021d7",
+    "version": "1.10.0"
+   },
+   "resources": [
+    {
+     "name": "app/views.py:12",
+     "role_id": 1,
+     "type": "SCN103",
+     "uid": "app/views.py:12"
+    }
+   ],
+   "severity": "High",
+   "severity_id": 4,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Vulnerability Finding: Create",
+   "type_uid": 200201,
+   "unmapped": {
+    "pencore": {
+     "epss": 0.42,
+     "epss_rank": 0,
+     "exploited": true,
+     "ransomware": false,
+     "rule_id": "SCN103",
+     "source": "semgrep"
+    }
+   },
+   "vulnerabilities": [
+    {
+     "cve": {
+      "title": "semgrep: python.django.security.injection.sql raw SQL",
+      "uid": "CVE-2024-1234"
+     },
+     "desc": "reported by semgrep; a lead until the mirror proves it",
+     "is_exploit_available": true,
+     "title": "semgrep: python.django.security.injection.sql raw SQL"
+    }
+   ]
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN010",
+    "desc": "container 'web' env 'DB_PASSWORD' holds a literal secret",
+    "standards": [
+     "Pencore SN010"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN010",
+     "type_id": 1,
+     "uid": "SN010"
+    },
+    "created_time": 1798211446532,
+    "desc": "container 'web' env 'DB_PASSWORD' holds a literal secret",
+    "title": "Secret in plain env",
+    "uid": "SN010:Deployment/shop/web"
+   },
+   "message": "Secret in plain env",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_35fb9486c77ac739c05275f75cf9a305",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Move the value into a Secret object and read it with env.valueFrom.secretKeyRef."
+   },
+   "resources": [
+    {
+     "name": "Deployment/shop/web",
+     "role_id": 1,
+     "type": "SN010",
+     "uid": "Deployment/shop/web"
+    }
+   ],
+   "severity": "High",
+   "severity_id": 4,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-HANDOVER",
+       "title": "A secret handed out",
+       "enter": "Reads the password from the manifest, the pod spec or the process environment.",
+       "reach": "Every system that accepts that password."
+      }
+     ],
+     "rule_id": "SN010",
+     "source": "examples/vulnerable/app.yaml"
+    }
+   }
+  },
+  {
+   "activity_id": 1,
+   "activity_name": "Create",
+   "category_name": "Findings",
+   "category_uid": 2,
+   "class_name": "Compliance Finding",
+   "class_uid": 2003,
+   "compliance": {
+    "control": "SN011",
+    "desc": "service account token is auto-mounted",
+    "standards": [
+     "Pencore SN011"
+    ],
+    "status": "Fail",
+    "status_id": 3
+   },
+   "finding_info": {
+    "analytic": {
+     "name": "SN011",
+     "type_id": 1,
+     "uid": "SN011"
+    },
+    "created_time": 1798211446532,
+    "desc": "service account token is auto-mounted",
+    "title": "Token auto-mount",
+    "uid": "SN011:CronJob/ops/nightly"
+   },
+   "message": "Token auto-mount",
+   "metadata": {
+    "product": {
+     "name": "Pencore",
+     "vendor_name": "Ideolect",
+     "version": "dev"
+    },
+    "uid": "snf_f04c5ddf519e98d2f8ee8b39a5707a4a",
+    "version": "1.10.0"
+   },
+   "remediation": {
+    "desc": "Set automountServiceAccountToken: false unless the app calls the Kubernetes API."
+   },
+   "resources": [
+    {
+     "name": "CronJob/ops/nightly",
+     "role_id": 1,
+     "type": "SN011",
+     "uid": "CronJob/ops/nightly"
+    }
+   ],
+   "severity": "Medium",
+   "severity_id": 3,
+   "status": "New",
+   "status_id": 1,
+   "time": 1798211446532,
+   "type_name": "Compliance Finding: Create",
+   "type_uid": 200301,
+   "unmapped": {
+    "pencore": {
+     "epss": 0,
+     "epss_rank": 0,
+     "exploited": false,
+     "ransomware": false,
+     "reasons": [
+      {
+       "code": "SNB-HANDOVER",
+       "title": "A secret handed out",
+       "enter": "Reads the service account token that is mounted in the pod.",
+       "reach": "The Kubernetes API, as this workload."
+      }
+     ],
+     "rule_id": "SN011",
+     "source": "examples/vulnerable/cluster.yaml"
+    }
+   }
+  }
+ ],
+ "expected": [
+  "snf_e931cebc52637ff5ae5a212776eede7b",
+  "snf_e098f7943543df292153be23335a971e",
+  "snf_35fb9486c77ac739c05275f75cf9a305",
+  "snf_f04c5ddf519e98d2f8ee8b39a5707a4a"
+ ]
+}

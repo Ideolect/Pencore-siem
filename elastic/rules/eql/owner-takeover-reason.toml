@@ -1,0 +1,20 @@
+# Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+[rule]
+author = ["Ideolect"]
+license = "Apache-2.0"
+rule_id = "fcbae040-07a5-d3c4-1738-9d2f43dd272b"
+name = "Owner takeover or handed-out secret (EQL)"
+description = """A Compliance Finding whose Pencore reasons include SNB-TAKEOVER or SNB-HANDOVER."""
+type = "eql"
+language = "eql"
+index = ["pencore-ocsf"]
+query = '''
+  any where class_uid == 2003 and (unmapped.pencore.reasons.code == "SNB-TAKEOVER" or unmapped.pencore.reasons.code == "SNB-HANDOVER")
+'''
+timestamp_field = "time"
+severity = "high"
+risk_score = 73
+from = "now-15m"
+to = "now"
+interval = "5m"
+max_signals = 100

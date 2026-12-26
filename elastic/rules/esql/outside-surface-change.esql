@@ -1,0 +1,7 @@
+// Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+// outside-surface-change: Outside surface changed
+FROM pencore-ocsf METADATA _id, _index, _version
+| WHERE class_uid == 2004 AND (metadata.event_code == "surface.certificate_expiry" OR metadata.event_code == "surface.new_subdomain") AND is_alert == true
+| SORT time DESC
+| LIMIT 100
+| KEEP metadata.uid, _id, _index, _version

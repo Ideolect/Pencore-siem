@@ -1,0 +1,3 @@
+// Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+// newly-matched-cve: Newly matched CVE
+any where class_uid == 2002 and (metadata.event_code == "cve.new_match" or metadata.event_code == "discovery.found")

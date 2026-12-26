@@ -1,0 +1,20 @@
+# Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+[rule]
+author = ["Ideolect"]
+license = "Apache-2.0"
+rule_id = "903c3d50-9dd1-54a5-781e-737b6b9220fa"
+name = "Data store exposed (EQL)"
+description = """A data.exposure event means data is reachable from where it should not be; movement and newly seen stores are not this alert."""
+type = "eql"
+language = "eql"
+index = ["pencore-ocsf"]
+query = '''
+  any where class_uid == 2004 and metadata.event_code == "data.exposure" and finding_info.analytic.uid == "pencore-data" and is_alert == true
+'''
+timestamp_field = "time"
+severity = "high"
+risk_score = 73
+from = "now-15m"
+to = "now"
+interval = "5m"
+max_signals = 100

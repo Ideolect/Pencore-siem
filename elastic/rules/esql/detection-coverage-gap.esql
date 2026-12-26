@@ -1,0 +1,7 @@
+// Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+// detection-coverage-gap: Detection coverage gap
+FROM pencore-ocsf METADATA _id, _index, _version
+| WHERE class_uid == 2004 AND (metadata.event_code == "exercise.regressed" OR metadata.event_code == "monitor.source_silent")
+| SORT time DESC
+| LIMIT 100
+| KEEP metadata.uid, _id, _index, _version

@@ -1,0 +1,23 @@
+# Ideolect · Pencore | pencore-siem | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+[rule]
+author = ["Ideolect"]
+license = "Apache-2.0"
+rule_id = "53ab8cb8-15da-66ad-e0f7-dd0655a860ba"
+name = "Confirmed way in (ES|QL)"
+description = """A monitor path reached the confirmed (proven) state, which is activity 2 on a monitor.path_proven record."""
+type = "esql"
+language = "esql"
+index = ["pencore-ocsf"]
+query = '''
+  FROM pencore-ocsf METADATA _id, _index, _version
+  | WHERE class_uid == 2004 AND metadata.event_code == "monitor.path_proven" AND finding_info.analytic.uid == "monitor-path" AND activity_id == 2
+  | SORT time DESC
+  | LIMIT 100
+  | KEEP metadata.uid, _id, _index, _version
+'''
+severity = "high"
+risk_score = 73
+from = "now-15m"
+to = "now"
+interval = "5m"
+max_signals = 100
